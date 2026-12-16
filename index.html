@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#059669">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐢</text></svg>">
+  <title>Đấu Trường Toán Học Lớp 5 - Giám Thị Rùa Con</title>
+  <style>
+    :root{font-family:Nunito,"Trebuchet MS",system-ui,sans-serif;color:#172033;background:#effcf6;font-synthesis:none}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:linear-gradient(135deg,#e0f2fe,#fef9c3 52%,#dcfce7)}
+    button,input{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.55}
+    header{position:sticky;top:0;z-index:5;background:#ffffffed;border-bottom:4px solid #34d399;box-shadow:0 2px 10px #0f172a12}
+    .top,.wrap{width:min(980px,calc(100% - 24px));margin:auto}.top{min-height:62px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:9px 0}
+    .brand,.stats,.row,.actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.brand{font-weight:1000}.logo{background:#10b981;color:white;padding:8px 12px;border-radius:15px}
+    .pill{border:2px solid #e2e8f0;background:white;border-radius:12px;padding:6px 10px;font-weight:900}.gold{background:#fef3c7;border-color:#fbbf24;color:#92400e}
+    .btn{border:0;border-radius:13px;padding:10px 15px;font-weight:950;box-shadow:0 4px 0 #0002;transition:transform .12s,filter .12s}.btn:hover{filter:brightness(.97);transform:translateY(-1px)}.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #0002}
+    .green{background:#10b981;color:white}.blue{background:#0ea5e9;color:white}.amber{background:#fbbf24;color:#713f12}.rose{background:#f43f5e;color:white}.purple{background:#8b5cf6;color:white}.gray{background:#e2e8f0;color:#1e293b}
+    .wrap{padding:18px 0 42px}.scene{height:150px;position:relative;overflow:hidden;border:4px solid #10b981;border-radius:26px;background:linear-gradient(#bae6fd 0 60%,#bbf7d0 60%);margin-bottom:16px}
+    .land{position:absolute;inset:auto 0 0;height:21px;background:#34d39966;border-top:2px solid #10b981}.decor{position:absolute;bottom:15px;font-size:25px}.turtle{position:absolute;left:22px;bottom:8px;font-size:68px;animation:bob .65s infinite alternate;z-index:1}.bubble{position:absolute;right:13px;top:12px;max-width:min(65%,500px);background:white;border:2px solid #10b981;border-radius:18px;padding:10px 14px;font-weight:800;box-shadow:0 3px 8px #0001}
+    @keyframes bob{to{transform:translateY(-5px) rotate(3deg)}}.panel{background:white;border:2px solid #bae6fd;border-radius:20px;padding:15px;margin-bottom:14px;box-shadow:0 5px 15px #0f172a0b}
+    .progress{height:12px;background:#e2e8f0;border-radius:99px;overflow:hidden;margin-top:10px}.bar{height:100%;width:0;background:linear-gradient(90deg,#34d399,#0d9488);transition:width .25s}
+    .question{background:white;border:4px solid #fcd34d;border-radius:25px;padding:clamp(16px,4vw,30px);box-shadow:0 12px 26px #0f172a12}
+    .tag{display:inline-block;background:#e0e7ff;color:#3730a3;border-radius:99px;padding:5px 10px;font-size:.84rem;font-weight:900}.section{display:inline-block;background:#fef3c7;color:#854d0e;border-radius:8px;padding:5px 9px;font-weight:900;font-size:.8rem;margin-bottom:8px}
+    h1{font-size:clamp(1.2rem,4vw,1.8rem);line-height:1.4;margin:8px 0 18px}.answers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:10px}.answer{border:2px solid #cbd5e1;background:#f8fafc;border-radius:15px;padding:13px;text-align:left;font-weight:850;display:flex;gap:10px;align-items:center}.answer:hover{background:#eff6ff;border-color:#38bdf8}.answer.selected{background:#e0f2fe;border-color:#0284c7;box-shadow:0 0 0 3px #bae6fd}.answer.correct{background:#dcfce7;border-color:#22c55e}.answer.wrong{background:#ffe4e6;border-color:#f43f5e}
+    .letter{width:30px;height:30px;flex:none;border-radius:9px;background:#0ea5e9;color:white;display:grid;place-items:center}
+    .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:10px;background:#fffbeb;padding:12px;border-radius:16px}.field{background:white;border:1px solid #fde68a;border-radius:12px;padding:11px}.field label{display:block;font-weight:900;margin-bottom:6px}.field input{width:100%;border:2px solid #cbd5e1;border-radius:10px;padding:10px;font-size:1.1rem;font-weight:900}.field input:focus{outline:3px solid #a7f3d0;border-color:#10b981}
+    .actions{justify-content:space-between;margin-top:18px}.feedback{margin-top:18px;border:3px solid;border-radius:18px;padding:16px}.feedback.good{background:#ecfdf5;border-color:#34d399}.feedback.bad{background:#fff1f2;border-color:#fb7185}.explanation{background:#ffffffd9;border:1px solid #e2e8f0;padding:12px;border-radius:12px;line-height:1.6}
+    .hidden{display:none!important}.summary{text-align:center}.summary h2{color:#047857}.scoregrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px;margin:18px auto;max-width:680px}.scorebox{background:#fffbeb;border:2px solid #fcd34d;border-radius:15px;padding:12px}.scorebox strong{display:block;font-size:1.35rem;color:#b45309}
+    .nav{display:flex;gap:6px;flex-wrap:wrap}.nav button{width:37px;height:37px;border:2px solid #cbd5e1;border-radius:10px;font-weight:900;background:#f1f5f9}.nav button.done{background:#10b981;color:white;border-color:#059669}.nav button.current{background:#fbbf24;color:#78350f;border-color:#d97706}
+    dialog{border:0;border-radius:24px;padding:22px;width:min(680px,calc(100% - 24px));max-height:88vh;box-shadow:0 20px 70px #0005}dialog::backdrop{background:#0f172a99;backdrop-filter:blur(3px)}.exam-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(95px,1fr));gap:9px;margin-top:15px}
+    .toast{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);z-index:9;background:#172033;color:white;padding:12px 18px;border-radius:14px;font-weight:800}
+    @media(max-width:600px){.top{justify-content:center}.brand{justify-content:center}.bubble{max-width:72%;font-size:.82rem}.scene{height:138px}.turtle{font-size:57px}.actions{align-items:stretch}.actions .btn{flex:1}}
+  </style>
+</head>
+<body>
+  <header><div class="top">
+    <div class="brand"><span class="logo">🐢 TOÁN LỚP 5</span><button class="btn amber" id="examPicker">📚 <span id="examTitle">Đề số 1</span> ▾</button><button class="btn rose" id="realMode">⏱️ Thi thật 35p</button></div>
+    <div class="stats"><span class="pill" id="timer" hidden>⏳ 35:00</span><span class="pill" id="hearts">❤️ 5</span><span class="pill">⭐ <span id="stars">0</span></span><span class="pill">🥕 <span id="carrots">0</span></span><button class="btn purple" id="collection">🏆 Kho báu</button></div>
+  </div></header>
+  <main class="wrap">
+    <section class="scene" aria-label="Rùa Con đi tuần"><span class="decor" style="left:5%">🌱</span><span class="decor" style="left:38%">🌼</span><span class="decor" style="right:8%">🍄</span><div class="turtle" id="turtle">🐢</div><div class="bubble" id="speech">Thầy Rùa đang đi tuần tra! Đọc kỹ đề bài rồi chọn đáp án nhé.</div><div class="land"></div></section>
+    <section class="panel" id="progressPanel">
+      <div class="row" style="justify-content:space-between"><div class="row"><span class="pill" id="modeLabel">📝 Đang luyện tập</span><strong id="counter">Câu 1 / 13</strong></div><span class="tag" id="topic">Dạng toán</span></div>
+      <div class="progress"><div class="bar" id="bar"></div></div>
+      <div id="remedial" class="hidden" style="margin-top:12px;color:#be123c;font-weight:900">🚨 RÈN LUYỆN: Đúng liên tiếp <span id="streak">0</span>/5 câu cùng dạng để tiếp tục.</div>
+      <div id="realNav" class="hidden" style="margin-top:12px"><div class="row" style="justify-content:space-between;margin-bottom:8px"><strong>📋 Điều hướng 13 câu</strong><button class="btn rose" id="finishExam">🏁 Nộp bài</button></div><div class="nav" id="navButtons"></div></div>
+    </section>
+    <section class="question" id="questionCard">
+      <div class="section" id="section">PHẦN I. TRẮC NGHIỆM</div><h1 id="prompt">Đang tải câu hỏi…</h1>
+      <div id="visual" class="hidden" style="text-align:center;margin:10px"></div><div id="answerArea" class="answers"></div>
+      <div class="actions" id="actions"><span style="font-size:.88rem;color:#64748b">💡 Dùng dấu phẩy hoặc dấu chấm cho số thập phân.</span><div class="row"><button id="prev" class="btn gray hidden">⬅️ Trước</button><button id="nextReal" class="btn blue hidden">Lưu &amp; tiếp ➡️</button><button id="submit" class="btn green">✅ NỘP BÀI</button></div></div>
+      <div id="feedback" class="feedback hidden"><h3 id="feedbackTitle"></h3><p id="reward"></p><div class="explanation" id="explanation"></div><div style="text-align:right;margin-top:12px"><button class="btn blue" id="continue">Câu tiếp theo ➡️</button></div></div>
+    </section>
+    <section class="question summary hidden" id="summary"><div style="font-size:3rem">🏆🐢🎉</div><h2 id="summaryTitle">Hoàn thành!</h2><p id="summaryText">Rùa Con tự hào về em.</p><div class="scoregrid"><div class="scorebox"><strong id="score">0/10</strong>Điểm</div><div class="scorebox"><strong id="sumStars">+0 ⭐</strong>Sao đạt được</div><div class="scorebox"><strong id="sumCarrots">+0 🥕</strong>Cà rốt</div><div class="scorebox"><strong id="badge">Huy hiệu</strong>Danh hiệu</div></div><div class="row" style="justify-content:center"><button class="btn amber" id="summaryPicker">📚 Chọn đề khác</button><button class="btn green" id="restart">🔄 Làm lại đề này</button></div><div id="review" style="text-align:left;margin-top:22px"></div></section>
+  </main>
+  <dialog id="examDialog"><div class="row" style="justify-content:space-between"><h2 style="margin:0">📚 Chọn bộ đề Toán lớp 5</h2><button class="btn gray" id="closeDialog">✕</button></div><p>Mỗi bộ đề gồm 13 dạng toán học kỳ 1. Số liệu được tạo mới khi bắt đầu.</p><div class="exam-grid" id="examGrid"></div></dialog>
+  <dialog id="collectionDialog"><div class="row" style="justify-content:space-between"><h2>🏆 Kho báu của bé</h2><button class="btn gray" id="closeCollection">✕</button></div><div class="scoregrid"><div class="scorebox"><strong id="collectionStars">0 ⭐</strong>Sao vàng</div><div class="scorebox"><strong id="collectionCarrots">0 🥕</strong>Cà rốt</div><div class="scorebox"><strong id="collectionExams">0/10</strong>Đề đã xong</div></div><div id="badgeList"></div></dialog>
+  <div class="toast hidden" id="toast" role="status"></div>
+<script>
+(() => {
+  "use strict";
+  const topics=["Giá trị chữ số & hỗn số thập phân","So sánh, sắp xếp & làm tròn","Đổi đơn vị đo diện tích","Tính thuận tiện & tính nhẩm","Đổi đơn vị thời gian, khối lượng, độ dài","Chu vi & diện tích hình tròn","Toán lời văn một bước","Chu vi, diện tích hình vuông & tam giác","Đặt tính rồi tính số thập phân","Đổi đơn vị đo hỗn hợp","Toán lời văn nhiều bước","Hình học cắt ghép","Tìm chữ số & tìm x"];
+  const weights=[.5,.5,.5,.5,.5,.5,.5,.5,2,1,1.5,1,.5];
+  const saved=JSON.parse(localStorage.getItem("math5-save")||"{}");
+  const state={exam:1,exams:{},index:0,question:null,choice:null,answered:false,remedial:false,remedialType:0,streak:0,real:false,seconds:2100,interval:null,answers:{},hearts:saved.hearts??5,stars:saved.stars??0,carrots:saved.carrots??0,completed:new Set(saved.completed||[]),firstCorrect:0,earnedStars:0,earnedCarrots:0,realSubmitted:false};
+  const $=id=>document.getElementById(id);
+  const rand=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+  const pick=a=>a[rand(0,a.length-1)];
+  const shuffle=a=>[...a].sort(()=>Math.random()-.5);
+  const fmt=n=>Number(Number(n).toFixed(4)).toString().replace(".",",");
+  const num=s=>Number(String(s??"").trim().replace(/\s/g,"").replace(",","."));
+  const close=(a,b)=>Number.isFinite(a)&&Math.abs(a-b)<.00051;
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const persist=()=>localStorage.setItem("math5-save",JSON.stringify({hearts:state.hearts,stars:state.stars,carrots:state.carrots,completed:[...state.completed]}));
+  const qmake=(type,prompt,answer,explanation,options=null,section="PHẦN I. TRẮC NGHIỆM")=>({type,prompt,answer,explanation,options:options&&shuffle(options),section,fields:null});
+  const mcq=(type,prompt,answer,explanation,wrong)=>qmake(type,prompt,answer,explanation,[answer,...wrong]);
+  function generate(type){
+    let a,b,c,n,ans,opts;
+    switch(type){
+      case 0:{
+        if(Math.random()<.5){let whole=rand(12,89),digits=shuffle([1,2,3,4,5,6,7,8,9]).slice(0,3),pos=rand(0,2),places=["hàng phần mười","hàng phần trăm","hàng phần nghìn"],answer=places[pos];return mcq(type,`Trong số <b>${whole},${digits.join("")}</b>, chữ số <b>${digits[pos]}</b> thuộc hàng nào?`,answer,`Sau dấu phẩy, các chữ số lần lượt ở hàng phần mười, phần trăm, phần nghìn. Vậy chữ số ${digits[pos]} ở ${answer}.`,["hàng đơn vị",...places.filter(x=>x!==answer)]);}
+        let w=rand(3,18),den=pick([10,100]),numer=den===10?rand(1,9):rand(1,9),answer=den===10?`${w},${numer}`:`${w},0${numer}`;return mcq(type,`Viết hỗn số ${w} ${numer}/${den} dưới dạng số thập phân:`,answer,`${numer}/${den} = ${fmt(numer/den)}. Vậy kết quả là ${answer}.`,[`${w},${numer}0`,`${w+1},${numer}`,`${w},00${numer}`]);
+      }
+      case 1:{
+        let w=rand(5,45),t=rand(1,7),h=rand(1,8),rounded=h>=5?t+1:t;return mcq(type,`Làm tròn ${w},${t}${h}${rand(1,9)} đến hàng phần mười:`,`${w},${rounded}`,`Chữ số hàng phần trăm là ${h}; ${h>=5?"làm tròn lên":"giữ nguyên"} hàng phần mười.`,[`${w},${t===7?1:t+2}`,`${w+1},0`,`${w},${t}0`]);
+      }
+      case 2:{
+        let v=pick([.25,.45,.75,1.2,2.5]),answer=fmt(v*10000);return mcq(type,`${fmt(v)} ha bằng bao nhiêu mét vuông?`,`${answer} m²`,`1 ha = 10 000 m², nên ${fmt(v)} × 10 000 = ${answer} m².`,[`${fmt(v*1000)} m²`,`${fmt(v*100)} m²`,`${fmt(v*100000)} m²`]);
+      }
+      case 3:{
+        let v=pick([1.25,2.4,3.65,4.2,7.6]),w=10-v,k=pick([4,6,8,9]),answer=fmt(10*k);return mcq(type,`Tính thuận tiện: (${fmt(v)} + ${fmt(w)}) × ${k} = ?`,answer,`Nhận thấy ${fmt(v)} + ${fmt(w)} = 10. Vậy 10 × ${k} = ${answer}.`,[fmt(answer+2),fmt(answer-2),fmt(answer*10)]);
+      }
+      case 4:{
+        let mode=rand(0,2);
+        if(!mode){let h=pick([.25,.5,.75,1.2,1.5]),answer=fmt(h*60);return mcq(type,`${fmt(h)} giờ bằng bao nhiêu phút?`,`${answer} phút`,`1 giờ = 60 phút; ${fmt(h)} × 60 = ${answer} phút.`,[`${fmt(h*100)} phút`,`${fmt(h*10)} phút`,`${fmt(h*600)} phút`]);}
+        if(mode===1){let kg=pick([.45,.53,.78,1.25,2.06]),answer=fmt(kg*1000);return mcq(type,`${fmt(kg)} tấn bằng bao nhiêu ki-lô-gam?`,`${answer} kg`,`1 tấn = 1 000 kg; ${fmt(kg)} × 1 000 = ${answer} kg.`,[`${fmt(kg*100)} kg`,`${fmt(kg*10)} kg`,`${fmt(kg*10000)} kg`]);}
+        let m=rand(2,15),cm=rand(12,89),answer=`${m},${String(cm).padStart(2,"0")} m`;return mcq(type,`${m} m ${cm} cm viết dưới dạng mét là:`,answer,`${cm} cm = 0,${String(cm).padStart(2,"0")} m.`,[`${m},${String((cm+1)%100).padStart(2,"0")} m`,`${m},${String((cm+13)%100).padStart(2,"0")} m`,`${m*100+cm} cm`]);
+      }
+      case 5:{
+        if(Math.random()<.5){let r=rand(3,10),answer=fmt(r*r*3.14);return mcq(type,`Diện tích hình tròn bán kính ${r} cm là:`,`${answer} cm²`,`S = r × r × 3,14 = ${r} × ${r} × 3,14 = ${answer} cm².`,[`${fmt(r*2*3.14)} cm²`,`${fmt(r*3.14)} cm²`,`${fmt(r*r*6.28)} cm²`]);}
+        let d=pick([4,6,8,10,12,14]),perimeter=d*3.14,answer=fmt(perimeter);return mcq(type,`Chu vi hình tròn có đường kính ${d} cm là:`,`${answer} cm`,`C = d × 3,14 = ${d} × 3,14 = ${answer} cm.`,[`${fmt(perimeter/2)} cm`,`${fmt(perimeter*2)} cm`,`${fmt(perimeter+3.14)} cm`]);
+      }
+      case 6:{
+        let cuts=pick([3,4,5]),seg=pick([1.5,2.2,2.5,3.2]),rem=pick([8.4,10.5,11.4,12.6]),total=cuts*seg+rem;return mcq(type,`Cuộn dây dài ${fmt(total)} m. Cắt ${cuts} đoạn, mỗi đoạn ${fmt(seg)} m. Dây còn lại dài bao nhiêu?`,`${fmt(rem)} m`,`Đã cắt ${fmt(seg)} × ${cuts} = ${fmt(seg*cuts)} m. Còn ${fmt(total)} − ${fmt(seg*cuts)} = ${fmt(rem)} m.`,[`${fmt(total-seg)} m`,`${fmt(seg*cuts)} m`,`${fmt(rem+1)} m`]);
+      }
+      case 7:{
+        if(Math.random()<.5){let s=pick([1.5,2.5,3.2,4.5,6.2]),ans=fmt(s*4);return mcq(type,`Chu vi hình vuông cạnh ${fmt(s)} m là:`,`${ans} m`,`Chu vi hình vuông = cạnh × 4 = ${fmt(s)} × 4 = ${ans} m.`,[`${fmt(s*s)} m`,`${fmt(s*2)} m`,`${fmt(s*4+2)} m`]);}
+        let base=pick([2.4,3.2,3.6,4.2,4.8]),h=pick([150,200,250,300])/100,ans=fmt(base*h/2);return mcq(type,`Tam giác có đáy ${fmt(base)} m, chiều cao ${fmt(h*100)} cm. Diện tích là:`,`${ans} m²`,`Đổi ${fmt(h*100)} cm = ${fmt(h)} m. S = (${fmt(base)} × ${fmt(h)}) : 2 = ${ans} m².`,[`${fmt(base*h)} m²`,`${fmt(base*h*10)} m²`,`${fmt(base*h/2*100)} m²`]);
+      }
+      case 8:{
+        let x=Number((rand(18,95)+rand(12,89)/100).toFixed(2)),y=Number((rand(5,45)+rand(115,895)/1000).toFixed(3)),m=Number((rand(65,140)+rand(1,9)/10).toFixed(1)),n=Number((rand(15,55)+rand(125,875)/1000).toFixed(3)),p=pick([3.75,8.25,5.06,4.15]),r=pick([2.4,.48,1.25,1.6]),d=pick([1.6,2.4,3.2,2.5]),quo=pick([22.4,23,24.3,18.5]),dividend=Number((d*quo).toFixed(3));
+        let fields=[{label:`a) ${fmt(x)} + ${fmt(y)} =`,answer:Number((x+y).toFixed(3))},{label:`b) ${fmt(m)} − ${fmt(n)} =`,answer:Number((m-n).toFixed(3))},{label:`c) ${fmt(p)} × ${fmt(r)} =`,answer:Number((p*r).toFixed(4))},{label:`d) ${fmt(dividend)} : ${fmt(d)} =`,answer:quo}];
+        return {type,prompt:"Đặt tính rồi tính. Nhập kết quả cuối cùng của từng phép tính:",fields,section:"PHẦN II. TỰ LUẬN - BÀI 1",explanation:fields.map(f=>`${f.label} <b>${fmt(f.answer)}</b>`).join("<br>"),options:null};
+      }
+      case 9:{
+        let km=rand(2,6),ha=rand(3,9),ta=rand(3,9),kg=rand(4,9),h=rand(1,3),min=rand(12,48);
+        let fields=[{label:`a) ${km} km² ${ha} ha =`,unit:"ha",answer:km*100+ha},{label:`b) ${ta} tạ ${kg} kg =`,unit:"tạ",answer:ta+kg/100},{label:`c) ${h} giờ ${min} phút =`,unit:"phút",answer:h*60+min}];
+        return {type,prompt:"Đổi đơn vị đo và điền số thích hợp vào chỗ chấm:",fields,section:"PHẦN II. TỰ LUẬN - BÀI 2",explanation:`${km} km² ${ha} ha = <b>${km*100+ha} ha</b><br>${ta} tạ ${kg} kg = <b>${fmt(ta+kg/100)} tạ</b><br>${h} giờ ${min} phút = <b>${h*60+min} phút</b>`,options:null};
+      }
+      case 10:{
+        let bags=pick([65,75,80]),each=pick([.5,.6,.8]),extra=pick([25,30,33,35]),rem=extra*each,total=(bags+extra)*each;
+        let fields=[{label:"a) Khối lượng còn lại:",unit:"kg",answer:rem},{label:"b) Số túi đóng thêm:",unit:"túi",answer:extra}];
+        return {type,prompt:`Có ${fmt(total)} kg hạt điều, đóng vào túi ${fmt(each)} kg. Sau khi đóng được ${bags} túi, hỏi còn lại bao nhiêu kg và đóng thêm được bao nhiêu túi?`,fields,section:"PHẦN II. TỰ LUẬN - BÀI 3",explanation:`Đã đóng ${fmt(each)} × ${bags} = ${fmt(each*bags)} kg.<br>Còn ${fmt(total)} − ${fmt(each*bags)} = <b>${fmt(rem)} kg</b>.<br>Đóng thêm ${fmt(rem)} : ${fmt(each)} = <b>${extra} túi</b>.`,options:null};
+      }
+      case 11:{
+        let l=pick([16,18,20]),w=pick([10,12]),x=pick([4,6]),y=pick([4,5]),ans=l*w-x*y/2;
+        let fields=[{label:"Diện tích phần còn lại:",unit:"cm²",answer:ans}];
+        return {type,prompt:`Tấm bìa hình chữ nhật dài ${l} cm, rộng ${w} cm. Cắt bỏ một tam giác vuông có hai cạnh góc vuông ${x} cm và ${y} cm. Tính diện tích phần còn lại.`,fields,section:"PHẦN II. TỰ LUẬN - BÀI 4",explanation:`Diện tích hình chữ nhật: ${l} × ${w} = ${l*w} cm².<br>Diện tích tam giác bị cắt: (${x} × ${y}) : 2 = ${x*y/2} cm².<br>Phần còn lại: ${l*w} − ${x*y/2} = <b>${ans} cm²</b>.`,options:null};
+      }
+      default:{
+        let x=rand(4,15),a=pick([2.5,3.6,1.8,4.5]),b=10-a,ans=x;
+        return {type,prompt:`Tìm x: <b>${fmt(a)} × x + ${fmt(b)} × x = ${x*10}</b>`,fields:[{label:"x =",answer:ans}],section:"PHẦN II. TỰ LUẬN - BÀI 5",explanation:`(${fmt(a)} + ${fmt(b)}) × x = ${x*10}.<br>10 × x = ${x*10}, vậy <b>x = ${x}</b>.`,options:null};
+      }
+    }
+  }
+  const fullExam=()=>topics.map((_,i)=>generate(i));
+  function showToast(message){$("toast").textContent=message;$("toast").classList.remove("hidden");setTimeout(()=>$("toast").classList.add("hidden"),2200)}
+  function stats(){ $("hearts").textContent=`❤️ ${state.hearts}`;$("stars").textContent=state.stars;$("carrots").textContent=state.carrots;persist() }
+  function mood(text,angry=false){$("speech").textContent=text;$("turtle").textContent=angry?"🐢📏":"🐢"}
+  function stopTimer(){clearInterval(state.interval);state.interval=null}
+  function exam(id,real=false){
+    stopTimer();state.exam=id;state.real=real;state.index=0;state.remedial=false;state.streak=0;state.firstCorrect=0;state.answers={};state.earnedStars=0;state.earnedCarrots=0;state.realSubmitted=false;state.exams[id]=fullExam();
+    $("examTitle").textContent=`Đề số ${id}`;$("summary").classList.add("hidden");$("questionCard").classList.remove("hidden");$("progressPanel").classList.remove("hidden");$("realNav").classList.toggle("hidden",!real);$("timer").hidden=!real;$("hearts").hidden=real;
+    $("realMode").textContent=real?"Thoát thi thật":"⏱️ Thi thật 35p";$("realMode").className=`btn ${real?"gray":"rose"}`;
+    if(state.hearts<=0)state.hearts=5;
+    if(real){state.seconds=2100;updateTimer();state.interval=setInterval(()=>{state.seconds--;updateTimer();if(state.seconds<=0)finishReal(true)},1000);mood("Bắt đầu 35 phút thi thật! Em hãy bình tĩnh hoàn thành bài nhé.")}
+    stats();render();
+  }
+  function updateTimer(){let m=Math.floor(Math.max(0,state.seconds)/60),s=Math.max(0,state.seconds)%60;$("timer").textContent=`⏳ ${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`;$("timer").style.color=state.seconds<=300?"#e11d48":""}
+  function current(){return state.remedial?generate(state.remedialType):state.exams[state.exam][state.index]}
+  function render(){
+    state.answered=false;state.choice=null;state.question=current();const q=state.question;
+    $("topic").textContent=`Dạng ${q.type+1}: ${topics[q.type]}`;
+    $("modeLabel").textContent=state.real?`⏱️ THI THẬT - ĐỀ ${state.exam}`:state.remedial?"🔥 RÈN LUYỆN CHUYÊN SÂU":`📝 Đề số ${state.exam}`;
+    $("counter").textContent=state.real?`Câu ${state.index+1} / 13 (đã làm ${Object.keys(state.answers).length}/13)`:state.remedial?`Chuỗi đúng: ${state.streak}/5`:`Câu ${state.index+1} / 13`;
+    $("bar").style.width=`${state.real?Object.keys(state.answers).length/13*100:state.remedial?state.streak/5*100:(state.index+1)/13*100}%`;
+    $("remedial").classList.toggle("hidden",!state.remedial);$("streak").textContent=state.streak;
+    $("section").textContent=q.section;$("prompt").innerHTML=q.prompt;$("feedback").classList.add("hidden");$("actions").classList.remove("hidden");
+    const area=$("answerArea");area.innerHTML="";
+    if(q.options){
+      area.className="answers";
+      q.options.forEach((v,i)=>{const b=document.createElement("button");b.type="button";b.className="answer";b.innerHTML=`<span class="letter">${"ABCD"[i]}</span><span>${esc(v)}</span>`;b.onclick=()=>{if(state.answered)return;state.choice=v;area.querySelectorAll(".answer").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");if(state.real){state.answers[state.index]={choice:v};renderNav()}};area.appendChild(b)});
+      if(state.real&&state.answers[state.index]?.choice){state.choice=state.answers[state.index].choice;area.querySelectorAll(".answer").forEach(b=>{if(b.textContent.slice(1).trim()===state.choice)b.classList.add("selected")})}
+    }else{
+      area.className="fields";q.fields.forEach((f,i)=>{let div=document.createElement("div");div.className="field";div.innerHTML=`<label>${esc(f.label)}</label><div class="row"><input type="text" inputmode="decimal" id="field${i}" placeholder="Nhập kết quả…">${f.unit?`<strong>${esc(f.unit)}</strong>`:""}</div>`;area.appendChild(div)});
+      if(state.real&&state.answers[state.index]?.values)q.fields.forEach((_,i)=>$(`field${i}`).value=state.answers[state.index].values[i]||"");
+    }
+    $("submit").classList.toggle("hidden",state.real);$("prev").classList.toggle("hidden",!state.real);$("nextReal").classList.toggle("hidden",!state.real);$("nextReal").textContent=state.index===12?"🏁 Nộp toàn bộ bài":"Lưu & tiếp ➡️";$("prev").disabled=state.index===0;
+    if(state.real)renderNav();mood(state.remedial?`Đúng liên tiếp ${state.streak}/5 câu. Em sắp vượt qua rồi!`:`Thầy Rùa đang giám sát câu ${state.index+1}. Tính cẩn thận nhé!`);
+  }
+  function saveReal(){if(!state.real)return;const q=state.question;if(q.options){if(state.choice)state.answers[state.index]={choice:state.choice}}else{const values=q.fields.map((_,i)=>$(`field${i}`)?.value||"");if(values.some(x=>x.trim()))state.answers[state.index]={values};else delete state.answers[state.index]}}
+  function renderNav(){const nav=$("navButtons");nav.innerHTML="";for(let i=0;i<13;i++){let b=document.createElement("button");b.textContent=i+1;b.className=(i===state.index?"current ":"")+(state.answers[i]?"done":"");b.onclick=()=>{saveReal();state.index=i;render()};nav.appendChild(b)}}
+  function submit(){
+    if(state.answered)return;const q=state.question;let ok;
+    if(q.options){if(!state.choice){showToast("Em hãy chọn một đáp án trước nhé!");return}ok=state.choice===q.answer;$("answerArea").querySelectorAll(".answer").forEach(b=>{b.disabled=true;const v=b.textContent.slice(1).trim();if(v===q.answer)b.classList.add("correct");else if(v===state.choice)b.classList.add("wrong")})}
+    else{let values=q.fields.map((_,i)=>$(`field${i}`).value);if(values.some(v=>!v.trim())){showToast("Em hãy điền đầy đủ các ô trống nhé!");return}ok=q.fields.every((f,i)=>close(num(values[i]),f.answer));q.fields.forEach((f,i)=>{let input=$(`field${i}`);input.disabled=true;input.style.borderColor=close(num(values[i]),f.answer)?"#22c55e":"#f43f5e"})}
+    state.answered=true;$("actions").classList.add("hidden");$("feedback").classList.remove("hidden");$("feedback").className=`feedback ${ok?"good":"bad"}`;$("feedbackTitle").textContent=ok?"🎉 Chính xác! Xuất sắc!":"🐢 Chưa chính xác rồi!";$("explanation").innerHTML=q.explanation;
+    if(ok){state.stars+=2;state.carrots++;state.earnedStars+=2;state.earnedCarrots++;if(state.remedial){state.streak++;$("reward").textContent=`+2 Sao ⭐ +1 Cà rốt 🥕 — chuỗi đúng ${state.streak}/5`}else{state.firstCorrect++;$("reward").textContent="Phần thưởng: +2 Sao Vàng ⭐ và +1 Cà rốt 🥕!"}mood("Giỏi lắm! Rùa Con tặng em một củ cà rốt giòn tan!")}
+    else{state.hearts=Math.max(0,state.hearts-1);if(!state.remedial){state.remedial=true;state.remedialType=q.type;state.streak=0;$("reward").textContent="Trừ 1 Tim ❤️. Rèn luyện đúng liên tiếp 5 câu cùng dạng để đi tiếp."}else{state.streak=0;$("reward").textContent="Chuỗi rèn luyện trở về 0/5. Đọc lời giải rồi thử lại nhé."}mood("Ôi, mình cùng xem lời giải và luyện lại nhé!",true)}
+    stats();$("continue").textContent=state.remedial&&state.streak<5?`Làm câu rèn luyện (${state.streak+1}/5) ➡️`:"Câu tiếp theo ➡️";
+  }
+  function next(){
+    if(state.remedial){if(state.streak>=5){state.remedial=false;state.streak=0;state.index++}}
+    else state.index++;
+    if(state.index>=13)summary();else render();
+  }
+  function summary(){
+    $("questionCard").classList.add("hidden");$("progressPanel").classList.add("hidden");$("summary").classList.remove("hidden");state.completed.add(state.exam);state.stars+=10;state.carrots+=5;stats();
+    const score=(state.firstCorrect/13*10).toFixed(1).replace(".",",");$("score").textContent=`${score}/10`;$("sumStars").textContent=`+${state.earnedStars+10} ⭐`;$("sumCarrots").textContent=`+${state.earnedCarrots+5} 🥕`;$("badge").textContent=`Hoàn thành đề ${state.exam}`;$("summaryTitle").textContent="CHÚC MỪNG EM HOÀN THÀNH BỘ ĐỀ!";$("summaryText").textContent="Giám thị Rùa Con rất tự hào về sự kiên trì của em!";$("review").innerHTML="";mood("Hoan hô! Em đã chinh phục trọn vẹn bộ đề!");persist()
+  }
+  function finishReal(timeout=false){
+    if(state.realSubmitted)return;saveReal();state.realSubmitted=true;stopTimer();let total=0,correct=0,review=[];
+    state.exams[state.exam].forEach((q,i)=>{let saved=state.answers[i],points=0,answerDisplay="",userDisplay="Bỏ trống";
+      if(q.options){answerDisplay=esc(q.answer);if(saved?.choice){userDisplay=esc(saved.choice);if(saved.choice===q.answer){points=weights[i];correct++}}}
+      else if(saved?.values){let right=0;userDisplay=q.fields.map((f,j)=>{let v=saved.values[j]||"";if(close(num(v),f.answer))right++;return `${esc(v||"trống")} ${esc(f.unit||"")}`}).join(", ");answerDisplay=q.fields.map(f=>`${esc(fmt(f.answer))} ${esc(f.unit||"")}`).join(", ");if(right===q.fields.length)correct++;points=weights[i]*right/q.fields.length}
+      total+=points;review.push(`<div class="panel"><b>Câu ${i+1} — ${esc(topics[i])}: ${fmt(points)}/${fmt(weights[i])} điểm</b><p>Đáp án của em: ${userDisplay}</p><p>Đáp án đúng: ${answerDisplay}</p><div class="explanation">${q.explanation}</div></div>`);
+    });
+    const bonus=Math.round(total*2);state.stars+=bonus;state.carrots+=correct;state.completed.add(state.exam);stats();
+    $("questionCard").classList.add("hidden");$("progressPanel").classList.add("hidden");$("summary").classList.remove("hidden");$("score").textContent=`${fmt(total)}/10`;$("sumStars").textContent=`+${bonus} ⭐`;$("sumCarrots").textContent=`+${correct} 🥕`;$("badge").textContent=total>=8?"Giỏi xuất sắc":total>=5?"Đạt yêu cầu":"Cần luyện thêm";$("summaryTitle").textContent="ĐÃ HOÀN THÀNH BÀI THI!";$("summaryText").textContent=timeout?"Hết giờ! Bài thi đã được tự động thu và chấm điểm.":`Em đạt ${fmt(total)}/10 điểm.`;$("review").innerHTML=`<h2>📝 Bảng chấm điểm & đáp án</h2>${review.join("")}`;mood(`Thầy Rùa đã chấm xong: em đạt ${fmt(total)}/10 điểm!`);
+  }
+  function pickExam(){const grid=$("examGrid");grid.innerHTML="";for(let i=1;i<=10;i++){let b=document.createElement("button");b.className=`btn ${state.completed.has(i)?"green":"blue"}`;b.textContent=`${state.completed.has(i)?"✅ ":"📘 "}Đề số ${i}`;b.onclick=()=>{$("examDialog").close();exam(i,state.real)};grid.appendChild(b)}$("examDialog").showModal()}
+  function collection(){ $("collectionStars").textContent=`${state.stars} ⭐`;$("collectionCarrots").textContent=`${state.carrots} 🥕`;$("collectionExams").textContent=`${state.completed.size}/10`;const badges=[["🥉","Tân binh","Hoàn thành một đề",state.completed.size>=1],["🥈","Chăm chỉ","Hoàn thành 5 đề",state.completed.size>=5],["🥇","Siêu sao Toán học","Hoàn thành cả 10 đề",state.completed.size>=10],["🥕","Bạn thân Rùa Con","Tích lũy 20 cà rốt",state.carrots>=20]];$("badgeList").innerHTML=badges.map(b=>`<div class="panel">${b[3]?"":"🔒 "}${b[0]} <b>${b[1]}</b> — ${b[2]}</div>`).join("");$("collectionDialog").showModal()}
+  $("submit").onclick=submit;$("continue").onclick=next;$("examPicker").onclick=pickExam;$("summaryPicker").onclick=pickExam;$("closeDialog").onclick=()=>$("examDialog").close();$("collection").onclick=collection;$("closeCollection").onclick=()=>$("collectionDialog").close();$("finishExam").onclick=()=>finishReal(false);$("prev").onclick=()=>{saveReal();state.index=Math.max(0,state.index-1);render()};$("nextReal").onclick=()=>{saveReal();if(state.index===12)finishReal(false);else{state.index++;render()}};
+  $("realMode").onclick=()=>{if(state.real){stopTimer();exam(state.exam,false)}else exam(state.exam,true)};$("restart").onclick=()=>exam(state.exam,state.real);
+  exam(1,false);
+})();
+</script>
+</body>
+</html>
