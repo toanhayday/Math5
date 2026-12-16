@@ -1,210 +1,1968 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#059669">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐢</text></svg>">
-  <title>Đấu Trường Toán Học Lớp 5 - Giám Thị Rùa Con</title>
-  <style>
-    :root{font-family:Nunito,"Trebuchet MS",system-ui,sans-serif;color:#172033;background:#effcf6;font-synthesis:none}
-    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:linear-gradient(135deg,#e0f2fe,#fef9c3 52%,#dcfce7)}
-    button,input{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.55}
-    header{position:sticky;top:0;z-index:5;background:#ffffffed;border-bottom:4px solid #34d399;box-shadow:0 2px 10px #0f172a12}
-    .top,.wrap{width:min(980px,calc(100% - 24px));margin:auto}.top{min-height:62px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:9px 0}
-    .brand,.stats,.row,.actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.brand{font-weight:1000}.logo{background:#10b981;color:white;padding:8px 12px;border-radius:15px}
-    .pill{border:2px solid #e2e8f0;background:white;border-radius:12px;padding:6px 10px;font-weight:900}.gold{background:#fef3c7;border-color:#fbbf24;color:#92400e}
-    .btn{border:0;border-radius:13px;padding:10px 15px;font-weight:950;box-shadow:0 4px 0 #0002;transition:transform .12s,filter .12s}.btn:hover{filter:brightness(.97);transform:translateY(-1px)}.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #0002}
-    .green{background:#10b981;color:white}.blue{background:#0ea5e9;color:white}.amber{background:#fbbf24;color:#713f12}.rose{background:#f43f5e;color:white}.purple{background:#8b5cf6;color:white}.gray{background:#e2e8f0;color:#1e293b}
-    .wrap{padding:18px 0 42px}.scene{height:150px;position:relative;overflow:hidden;border:4px solid #10b981;border-radius:26px;background:linear-gradient(#bae6fd 0 60%,#bbf7d0 60%);margin-bottom:16px}
-    .land{position:absolute;inset:auto 0 0;height:21px;background:#34d39966;border-top:2px solid #10b981}.decor{position:absolute;bottom:15px;font-size:25px}.turtle{position:absolute;left:22px;bottom:8px;font-size:68px;animation:bob .65s infinite alternate;z-index:1}.bubble{position:absolute;right:13px;top:12px;max-width:min(65%,500px);background:white;border:2px solid #10b981;border-radius:18px;padding:10px 14px;font-weight:800;box-shadow:0 3px 8px #0001}
-    @keyframes bob{to{transform:translateY(-5px) rotate(3deg)}}.panel{background:white;border:2px solid #bae6fd;border-radius:20px;padding:15px;margin-bottom:14px;box-shadow:0 5px 15px #0f172a0b}
-    .progress{height:12px;background:#e2e8f0;border-radius:99px;overflow:hidden;margin-top:10px}.bar{height:100%;width:0;background:linear-gradient(90deg,#34d399,#0d9488);transition:width .25s}
-    .question{background:white;border:4px solid #fcd34d;border-radius:25px;padding:clamp(16px,4vw,30px);box-shadow:0 12px 26px #0f172a12}
-    .tag{display:inline-block;background:#e0e7ff;color:#3730a3;border-radius:99px;padding:5px 10px;font-size:.84rem;font-weight:900}.section{display:inline-block;background:#fef3c7;color:#854d0e;border-radius:8px;padding:5px 9px;font-weight:900;font-size:.8rem;margin-bottom:8px}
-    h1{font-size:clamp(1.2rem,4vw,1.8rem);line-height:1.4;margin:8px 0 18px}.answers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:10px}.answer{border:2px solid #cbd5e1;background:#f8fafc;border-radius:15px;padding:13px;text-align:left;font-weight:850;display:flex;gap:10px;align-items:center}.answer:hover{background:#eff6ff;border-color:#38bdf8}.answer.selected{background:#e0f2fe;border-color:#0284c7;box-shadow:0 0 0 3px #bae6fd}.answer.correct{background:#dcfce7;border-color:#22c55e}.answer.wrong{background:#ffe4e6;border-color:#f43f5e}
-    .letter{width:30px;height:30px;flex:none;border-radius:9px;background:#0ea5e9;color:white;display:grid;place-items:center}
-    .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:10px;background:#fffbeb;padding:12px;border-radius:16px}.field{background:white;border:1px solid #fde68a;border-radius:12px;padding:11px}.field label{display:block;font-weight:900;margin-bottom:6px}.field input{width:100%;border:2px solid #cbd5e1;border-radius:10px;padding:10px;font-size:1.1rem;font-weight:900}.field input:focus{outline:3px solid #a7f3d0;border-color:#10b981}
-    .actions{justify-content:space-between;margin-top:18px}.feedback{margin-top:18px;border:3px solid;border-radius:18px;padding:16px}.feedback.good{background:#ecfdf5;border-color:#34d399}.feedback.bad{background:#fff1f2;border-color:#fb7185}.explanation{background:#ffffffd9;border:1px solid #e2e8f0;padding:12px;border-radius:12px;line-height:1.6}
-    .hidden{display:none!important}.summary{text-align:center}.summary h2{color:#047857}.scoregrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px;margin:18px auto;max-width:680px}.scorebox{background:#fffbeb;border:2px solid #fcd34d;border-radius:15px;padding:12px}.scorebox strong{display:block;font-size:1.35rem;color:#b45309}
-    .nav{display:flex;gap:6px;flex-wrap:wrap}.nav button{width:37px;height:37px;border:2px solid #cbd5e1;border-radius:10px;font-weight:900;background:#f1f5f9}.nav button.done{background:#10b981;color:white;border-color:#059669}.nav button.current{background:#fbbf24;color:#78350f;border-color:#d97706}
-    dialog{border:0;border-radius:24px;padding:22px;width:min(680px,calc(100% - 24px));max-height:88vh;box-shadow:0 20px 70px #0005}dialog::backdrop{background:#0f172a99;backdrop-filter:blur(3px)}.exam-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(95px,1fr));gap:9px;margin-top:15px}
-    .toast{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);z-index:9;background:#172033;color:white;padding:12px 18px;border-radius:14px;font-weight:800}
-    @media(max-width:600px){.top{justify-content:center}.brand{justify-content:center}.bubble{max-width:72%;font-size:.82rem}.scene{height:138px}.turtle{font-size:57px}.actions{align-items:stretch}.actions .btn{flex:1}}
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đấu Trường Toán Học Lớp 5 - Giám Thị Rùa Con</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #e0f2fe 0%, #fef9c3 50%, #dcfce7 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Hiệu ứng Rùa Con đi bộ & biểu cảm */
+        @keyframes walkBob {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            25% { transform: translateY(-4px) rotate(-2deg); }
+            75% { transform: translateY(-4px) rotate(2deg); }
+        }
+        @keyframes jumpCelebrate {
+            0%, 100% { transform: translateY(0) scale(1); }
+            40% { transform: translateY(-18px) scale(1.08); }
+            60% { transform: translateY(-8px) scale(1.04); }
+        }
+        @keyframes shakeAngry {
+            0%, 100% { transform: translateX(0) rotate(0deg); }
+            20% { transform: translateX(-6px) rotate(-5deg); }
+            40% { transform: translateX(6px) rotate(5deg); }
+            60% { transform: translateX(-6px) rotate(-5deg); }
+            80% { transform: translateX(6px) rotate(5deg); }
+        }
+        @keyframes floatBubble {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-4px); }
+        }
+
+        .turtle-walking { animation: walkBob 0.55s infinite ease-in-out; }
+        .turtle-happy { animation: jumpCelebrate 0.65s infinite ease-in-out; }
+        .turtle-angry { animation: shakeAngry 0.45s infinite ease-in-out; }
+        .bubble-float { animation: floatBubble 2.2s infinite ease-in-out; }
+
+        /* Nút bấm 3D sinh động */
+        .btn-3d {
+            transition: all 0.15s ease;
+            box-shadow: 0 5px 0 rgba(0, 0, 0, 0.18);
+        }
+        .btn-3d:active:not(:disabled) {
+            transform: translateY(4px);
+            box-shadow: 0 1px 0 rgba(0, 0, 0, 0.18);
+        }
+
+        /* Pháo hoa giấy rơi */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            z-index: 9999;
+            pointer-events: none;
+            border-radius: 3px;
+        }
+
+        /* Tùy chỉnh thanh cuộn */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #64748b; }
+
+        .math-fraction {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            vertical-align: middle;
+            margin: 0 4px;
+            font-weight: 800;
+            line-height: 1.1;
+        }
+        .math-fraction .num { border-bottom: 2px solid currentColor; padding: 0 4px; }
+        .math-fraction .den { padding: 0 4px; }
+    </style>
 </head>
-<body>
-  <header><div class="top">
-    <div class="brand"><span class="logo">🐢 TOÁN LỚP 5</span><button class="btn amber" id="examPicker">📚 <span id="examTitle">Đề số 1</span> ▾</button><button class="btn rose" id="realMode">⏱️ Thi thật 35p</button></div>
-    <div class="stats"><span class="pill" id="timer" hidden>⏳ 35:00</span><span class="pill" id="hearts">❤️ 5</span><span class="pill">⭐ <span id="stars">0</span></span><span class="pill">🥕 <span id="carrots">0</span></span><button class="btn purple" id="collection">🏆 Kho báu</button></div>
-  </div></header>
-  <main class="wrap">
-    <section class="scene" aria-label="Rùa Con đi tuần"><span class="decor" style="left:5%">🌱</span><span class="decor" style="left:38%">🌼</span><span class="decor" style="right:8%">🍄</span><div class="turtle" id="turtle">🐢</div><div class="bubble" id="speech">Thầy Rùa đang đi tuần tra! Đọc kỹ đề bài rồi chọn đáp án nhé.</div><div class="land"></div></section>
-    <section class="panel" id="progressPanel">
-      <div class="row" style="justify-content:space-between"><div class="row"><span class="pill" id="modeLabel">📝 Đang luyện tập</span><strong id="counter">Câu 1 / 13</strong></div><span class="tag" id="topic">Dạng toán</span></div>
-      <div class="progress"><div class="bar" id="bar"></div></div>
-      <div id="remedial" class="hidden" style="margin-top:12px;color:#be123c;font-weight:900">🚨 RÈN LUYỆN: Đúng liên tiếp <span id="streak">0</span>/5 câu cùng dạng để tiếp tục.</div>
-      <div id="realNav" class="hidden" style="margin-top:12px"><div class="row" style="justify-content:space-between;margin-bottom:8px"><strong>📋 Điều hướng 13 câu</strong><button class="btn rose" id="finishExam">🏁 Nộp bài</button></div><div class="nav" id="navButtons"></div></div>
+<body class="text-slate-800 select-none sm:select-auto">
+
+    <!-- Thanh Header & Chỉ số Thành tích -->
+    <header class="bg-white/90 backdrop-blur-md border-b-4 border-emerald-400 sticky top-0 z-40 shadow-sm">
+        <div class="max-w-5xl mx-auto px-3 py-2 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+                <div class="bg-emerald-500 text-white p-2 rounded-2xl shadow-md font-black text-lg sm:text-xl flex items-center gap-1.5">
+                    <span>🐢</span>
+                    <span class="hidden sm:inline">TOÁN LỚP 5 - HK1</span>
+                    <span class="sm:hidden">TOÁN 5</span>
+                </div>
+                <button onclick="openExamModal()" class="btn-3d bg-amber-400 hover:bg-amber-500 text-amber-950 font-extrabold px-3 py-1.5 rounded-xl text-sm sm:text-base flex items-center gap-1.5">
+                    <span>📚</span>
+                    <span id="current-exam-label">Đề số 1</span>
+                    <span class="text-xs bg-white/70 px-1.5 py-0.5 rounded-lg">Đổi đề ▼</span>
+                </button>
+                <button id="btn-toggle-real-exam" onclick="toggleRealExamMode()" class="btn-3d bg-rose-500 hover:bg-rose-600 text-white font-extrabold px-3 py-1.5 rounded-xl text-sm sm:text-base flex items-center gap-1.5">
+                    <span>⏱️</span>
+                    <span id="real-exam-btn-text">Thi thật 35p</span>
+                </button>
+            </div>
+
+            <!-- Bảng phần thưởng & Tim / Đồng hồ thi thật -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <div id="real-timer-badge" class="hidden items-center gap-1.5 bg-slate-900 text-amber-300 border-2 border-amber-400 px-3 py-1 rounded-xl font-black text-sm sm:text-base shadow">
+                    <span>⏳</span>
+                    <span id="real-timer-display">35:00</span>
+                </div>
+                <div id="badge-hearts" class="flex items-center gap-1 bg-rose-100 border-2 border-rose-300 px-2.5 py-1 rounded-xl font-extrabold text-rose-600 text-sm sm:text-base" title="Mạng năng lượng">
+                    <span>❤️</span>
+                    <span id="stat-hearts">5</span>
+                </div>
+                <div class="flex items-center gap-1 bg-yellow-100 border-2 border-yellow-300 px-2.5 py-1 rounded-xl font-extrabold text-yellow-700 text-sm sm:text-base" title="Sao vàng tích lũy">
+                    <span>⭐</span>
+                    <span id="stat-stars">0</span>
+                </div>
+                <div class="flex items-center gap-1 bg-orange-100 border-2 border-orange-300 px-2.5 py-1 rounded-xl font-extrabold text-orange-700 text-sm sm:text-base" title="Cà rốt thưởng cho Rùa Con">
+                    <span>🥕</span>
+                    <span id="stat-carrots">0</span>
+                </div>
+                <button onclick="openCollectionModal()" class="btn-3d bg-purple-500 hover:bg-purple-600 text-white font-bold px-2.5 py-1.5 rounded-xl text-sm flex items-center gap-1" title="Kho báu huy hiệu">
+                    <span>🏆</span>
+                    <span class="hidden md:inline">Kho báu</span>
+                </button>
+                <button id="btn-sound" onclick="toggleSound()" class="btn-3d bg-sky-100 hover:bg-sky-200 text-sky-800 font-bold p-2 rounded-xl text-base" title="Bật/Tắt âm thanh">
+                    🔊
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Đường chạy giám sát của Rùa Con -->
+    <section class="max-w-5xl mx-auto px-3 pt-3">
+        <div class="relative bg-gradient-to-b from-sky-200/80 to-emerald-200/90 border-4 border-emerald-500 rounded-3xl h-32 sm:h-36 overflow-hidden shadow-inner">
+            <!-- Trang trí mây & cỏ -->
+            <div class="absolute top-2 left-8 text-2xl opacity-70">☁️</div>
+            <div class="absolute top-4 right-16 text-3xl opacity-60">☁️</div>
+            <div class="absolute bottom-2 left-4 text-xl">🌱</div>
+            <div class="absolute bottom-2 left-1/3 text-xl">🌼</div>
+            <div class="absolute bottom-2 right-1/4 text-xl">🌿</div>
+            <div class="absolute bottom-2 right-6 text-xl">🍄</div>
+            <div class="absolute bottom-0 inset-x-0 h-4 bg-emerald-500/40 border-t-2 border-emerald-600/30"></div>
+
+            <!-- Nhân vật Giám Thị Rùa Con di chuyển -->
+            <div id="turtle-actor" class="absolute bottom-2 flex items-end gap-2 transition-transform duration-75" style="left: 20px;">
+                <!-- SVG Rùa Con Hoạt Hình -->
+                <div id="turtle-sprite" class="w-20 h-20 sm:w-24 sm:h-24 flex-shrink-0 turtle-walking cursor-pointer" onclick="pokeTurtle()">
+                    <svg viewBox="0 0 140 130" class="w-full h-full drop-shadow-md">
+                        <!-- Chân sau & trước -->
+                        <ellipse cx="42" cy="108" rx="12" ry="9" fill="#4ade80" stroke="#166534" stroke-width="3"/>
+                        <ellipse cx="88" cy="108" rx="12" ry="9" fill="#4ade80" stroke="#166534" stroke-width="3"/>
+                        <!-- Đuôi nhỏ -->
+                        <path d="M22 92 L10 88 L22 98 Z" fill="#4ade80" stroke="#166534" stroke-width="2.5"/>
+                        <!-- Mai rùa -->
+                        <path d="M22 95 C22 48, 102 48, 102 95 Z" fill="#f59e0b" stroke="#78350f" stroke-width="3.5"/>
+                        <!-- Họa tiết lục giác trên mai -->
+                        <path d="M45 62 L62 56 L79 62 L79 78 L62 84 L45 78 Z" fill="#fbbf24" stroke="#92400e" stroke-width="2.5"/>
+                        <line x1="62" y1="56" x2="62" y2="50" stroke="#92400e" stroke-width="2.5"/>
+                        <line x1="45" y1="62" x2="32" y2="68" stroke="#92400e" stroke-width="2.5"/>
+                        <line x1="79" y1="62" x2="92" y2="68" stroke="#92400e" stroke-width="2.5"/>
+                        <line x1="45" y1="78" x2="33" y2="88" stroke="#92400e" stroke-width="2.5"/>
+                        <line x1="79" y1="78" x2="91" y2="88" stroke="#92400e" stroke-width="2.5"/>
+                        <!-- Viền mai rùa -->
+                        <rect x="18" y="91" width="88" height="10" rx="5" fill="#fef08a" stroke="#78350f" stroke-width="3"/>
+                        <!-- Cổ và Đầu Rùa -->
+                        <circle cx="110" cy="76" r="21" fill="#4ade80" stroke="#166534" stroke-width="3.5"/>
+                        <!-- Mũ Giám Thị -->
+                        <path d="M94 60 L126 60 L120 50 L100 50 Z" fill="#1e3a8a" stroke="#172554" stroke-width="2"/>
+                        <rect x="91" y="59" width="38" height="4" rx="2" fill="#ef4444"/>
+                        <!-- Mắt -->
+                        <g id="turtle-eyes-normal">
+                            <circle cx="116" cy="72" r="4.5" fill="white" stroke="#166534" stroke-width="1.5"/>
+                            <circle cx="117.5" cy="72" r="2.2" fill="#0f172a"/>
+                            <circle cx="118.2" cy="71" r="0.8" fill="white"/>
+                        </g>
+                        <g id="turtle-eyes-angry" style="display:none;">
+                            <circle cx="116" cy="73" r="4.5" fill="#fef08a" stroke="#991b1b" stroke-width="1.5"/>
+                            <circle cx="117.5" cy="73" r="2.2" fill="#dc2626"/>
+                            <line x1="108" y1="65" x2="123" y2="70" stroke="#7f1d1d" stroke-width="3.5" stroke-linecap="round"/>
+                        </g>
+                        <g id="turtle-eyes-happy" style="display:none;">
+                            <path d="M111 73 Q116 66 121 73" fill="none" stroke="#166534" stroke-width="3" stroke-linecap="round"/>
+                        </g>
+                        <!-- Má hồng -->
+                        <circle cx="112" cy="81" r="3.5" fill="#fda4af" opacity="0.8"/>
+                        <!-- Miệng -->
+                        <path id="turtle-mouth" d="M112 85 Q118 90 124 84" fill="none" stroke="#166534" stroke-width="2.5" stroke-linecap="round"/>
+                        <!-- Thước kẻ giám thị (hiện khi phạt) -->
+                        <g id="turtle-ruler" style="display:none;">
+                            <rect x="85" y="45" width="8" height="48" rx="2" transform="rotate(-25 85 45)" fill="#fde047" stroke="#b45309" stroke-width="2"/>
+                            <line x1="87" y1="52" x2="91" y2="50" stroke="#b45309" stroke-width="1.5"/>
+                            <line x1="90" y1="60" x2="94" y2="58" stroke="#b45309" stroke-width="1.5"/>
+                            <line x1="93" y1="68" x2="97" y2="66" stroke="#b45309" stroke-width="1.5"/>
+                        </g>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Bong bóng thoại của Rùa Con (cố định thông minh để không bao giờ bị tràn khung) -->
+            <div id="turtle-speech-box" class="bubble-float absolute top-2.5 left-3 right-3 sm:left-auto sm:right-4 sm:max-w-md bg-white/95 border-2 border-emerald-500 rounded-2xl px-3.5 py-2 shadow-md flex items-center gap-2.5 z-10">
+                <span id="turtle-mood-icon" class="text-2xl">🧐</span>
+                <p id="turtle-speech-text" class="text-xs sm:text-sm font-bold text-slate-700 leading-snug">
+                    Thầy Rùa đang đi tuần tra đây! Em hãy đọc thật kỹ đề bài trước khi chọn đáp án nhé!
+                </p>
+            </div>
+        </div>
     </section>
-    <section class="question" id="questionCard">
-      <div class="section" id="section">PHẦN I. TRẮC NGHIỆM</div><h1 id="prompt">Đang tải câu hỏi…</h1>
-      <div id="visual" class="hidden" style="text-align:center;margin:10px"></div><div id="answerArea" class="answers"></div>
-      <div class="actions" id="actions"><span style="font-size:.88rem;color:#64748b">💡 Dùng dấu phẩy hoặc dấu chấm cho số thập phân.</span><div class="row"><button id="prev" class="btn gray hidden">⬅️ Trước</button><button id="nextReal" class="btn blue hidden">Lưu &amp; tiếp ➡️</button><button id="submit" class="btn green">✅ NỘP BÀI</button></div></div>
-      <div id="feedback" class="feedback hidden"><h3 id="feedbackTitle"></h3><p id="reward"></p><div class="explanation" id="explanation"></div><div style="text-align:right;margin-top:12px"><button class="btn blue" id="continue">Câu tiếp theo ➡️</button></div></div>
-    </section>
-    <section class="question summary hidden" id="summary"><div style="font-size:3rem">🏆🐢🎉</div><h2 id="summaryTitle">Hoàn thành!</h2><p id="summaryText">Rùa Con tự hào về em.</p><div class="scoregrid"><div class="scorebox"><strong id="score">0/10</strong>Điểm</div><div class="scorebox"><strong id="sumStars">+0 ⭐</strong>Sao đạt được</div><div class="scorebox"><strong id="sumCarrots">+0 🥕</strong>Cà rốt</div><div class="scorebox"><strong id="badge">Huy hiệu</strong>Danh hiệu</div></div><div class="row" style="justify-content:center"><button class="btn amber" id="summaryPicker">📚 Chọn đề khác</button><button class="btn green" id="restart">🔄 Làm lại đề này</button></div><div id="review" style="text-align:left;margin-top:22px"></div></section>
-  </main>
-  <dialog id="examDialog"><div class="row" style="justify-content:space-between"><h2 style="margin:0">📚 Chọn bộ đề Toán lớp 5</h2><button class="btn gray" id="closeDialog">✕</button></div><p>Mỗi bộ đề gồm 13 dạng toán học kỳ 1. Số liệu được tạo mới khi bắt đầu.</p><div class="exam-grid" id="examGrid"></div></dialog>
-  <dialog id="collectionDialog"><div class="row" style="justify-content:space-between"><h2>🏆 Kho báu của bé</h2><button class="btn gray" id="closeCollection">✕</button></div><div class="scoregrid"><div class="scorebox"><strong id="collectionStars">0 ⭐</strong>Sao vàng</div><div class="scorebox"><strong id="collectionCarrots">0 🥕</strong>Cà rốt</div><div class="scorebox"><strong id="collectionExams">0/10</strong>Đề đã xong</div></div><div id="badgeList"></div></dialog>
-  <div class="toast hidden" id="toast" role="status"></div>
-<script>
-(() => {
-  "use strict";
-  const topics=["Giá trị chữ số & hỗn số thập phân","So sánh, sắp xếp & làm tròn","Đổi đơn vị đo diện tích","Tính thuận tiện & tính nhẩm","Đổi đơn vị thời gian, khối lượng, độ dài","Chu vi & diện tích hình tròn","Toán lời văn một bước","Chu vi, diện tích hình vuông & tam giác","Đặt tính rồi tính số thập phân","Đổi đơn vị đo hỗn hợp","Toán lời văn nhiều bước","Hình học cắt ghép","Tìm chữ số & tìm x"];
-  const weights=[.5,.5,.5,.5,.5,.5,.5,.5,2,1,1.5,1,.5];
-  const saved=JSON.parse(localStorage.getItem("math5-save")||"{}");
-  const state={exam:1,exams:{},index:0,question:null,choice:null,answered:false,remedial:false,remedialType:0,streak:0,real:false,seconds:2100,interval:null,answers:{},hearts:saved.hearts??5,stars:saved.stars??0,carrots:saved.carrots??0,completed:new Set(saved.completed||[]),firstCorrect:0,earnedStars:0,earnedCarrots:0,realSubmitted:false};
-  const $=id=>document.getElementById(id);
-  const rand=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
-  const pick=a=>a[rand(0,a.length-1)];
-  const shuffle=a=>[...a].sort(()=>Math.random()-.5);
-  const fmt=n=>Number(Number(n).toFixed(4)).toString().replace(".",",");
-  const num=s=>Number(String(s??"").trim().replace(/\s/g,"").replace(",","."));
-  const close=(a,b)=>Number.isFinite(a)&&Math.abs(a-b)<.00051;
-  const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  const persist=()=>localStorage.setItem("math5-save",JSON.stringify({hearts:state.hearts,stars:state.stars,carrots:state.carrots,completed:[...state.completed]}));
-  const qmake=(type,prompt,answer,explanation,options=null,section="PHẦN I. TRẮC NGHIỆM")=>({type,prompt,answer,explanation,options:options&&shuffle(options),section,fields:null});
-  const mcq=(type,prompt,answer,explanation,wrong)=>qmake(type,prompt,answer,explanation,[answer,...wrong]);
-  function generate(type){
-    let a,b,c,n,ans,opts;
-    switch(type){
-      case 0:{
-        if(Math.random()<.5){let whole=rand(12,89),digits=shuffle([1,2,3,4,5,6,7,8,9]).slice(0,3),pos=rand(0,2),places=["hàng phần mười","hàng phần trăm","hàng phần nghìn"],answer=places[pos];return mcq(type,`Trong số <b>${whole},${digits.join("")}</b>, chữ số <b>${digits[pos]}</b> thuộc hàng nào?`,answer,`Sau dấu phẩy, các chữ số lần lượt ở hàng phần mười, phần trăm, phần nghìn. Vậy chữ số ${digits[pos]} ở ${answer}.`,["hàng đơn vị",...places.filter(x=>x!==answer)]);}
-        let w=rand(3,18),den=pick([10,100]),numer=den===10?rand(1,9):rand(1,9),answer=den===10?`${w},${numer}`:`${w},0${numer}`;return mcq(type,`Viết hỗn số ${w} ${numer}/${den} dưới dạng số thập phân:`,answer,`${numer}/${den} = ${fmt(numer/den)}. Vậy kết quả là ${answer}.`,[`${w},${numer}0`,`${w+1},${numer}`,`${w},00${numer}`]);
-      }
-      case 1:{
-        let w=rand(5,45),t=rand(1,7),h=rand(1,8),rounded=h>=5?t+1:t;return mcq(type,`Làm tròn ${w},${t}${h}${rand(1,9)} đến hàng phần mười:`,`${w},${rounded}`,`Chữ số hàng phần trăm là ${h}; ${h>=5?"làm tròn lên":"giữ nguyên"} hàng phần mười.`,[`${w},${t===7?1:t+2}`,`${w+1},0`,`${w},${t}0`]);
-      }
-      case 2:{
-        let v=pick([.25,.45,.75,1.2,2.5]),answer=fmt(v*10000);return mcq(type,`${fmt(v)} ha bằng bao nhiêu mét vuông?`,`${answer} m²`,`1 ha = 10 000 m², nên ${fmt(v)} × 10 000 = ${answer} m².`,[`${fmt(v*1000)} m²`,`${fmt(v*100)} m²`,`${fmt(v*100000)} m²`]);
-      }
-      case 3:{
-        let v=pick([1.25,2.4,3.65,4.2,7.6]),w=10-v,k=pick([4,6,8,9]),answer=fmt(10*k);return mcq(type,`Tính thuận tiện: (${fmt(v)} + ${fmt(w)}) × ${k} = ?`,answer,`Nhận thấy ${fmt(v)} + ${fmt(w)} = 10. Vậy 10 × ${k} = ${answer}.`,[fmt(answer+2),fmt(answer-2),fmt(answer*10)]);
-      }
-      case 4:{
-        let mode=rand(0,2);
-        if(!mode){let h=pick([.25,.5,.75,1.2,1.5]),answer=fmt(h*60);return mcq(type,`${fmt(h)} giờ bằng bao nhiêu phút?`,`${answer} phút`,`1 giờ = 60 phút; ${fmt(h)} × 60 = ${answer} phút.`,[`${fmt(h*100)} phút`,`${fmt(h*10)} phút`,`${fmt(h*600)} phút`]);}
-        if(mode===1){let kg=pick([.45,.53,.78,1.25,2.06]),answer=fmt(kg*1000);return mcq(type,`${fmt(kg)} tấn bằng bao nhiêu ki-lô-gam?`,`${answer} kg`,`1 tấn = 1 000 kg; ${fmt(kg)} × 1 000 = ${answer} kg.`,[`${fmt(kg*100)} kg`,`${fmt(kg*10)} kg`,`${fmt(kg*10000)} kg`]);}
-        let m=rand(2,15),cm=rand(12,89),answer=`${m},${String(cm).padStart(2,"0")} m`;return mcq(type,`${m} m ${cm} cm viết dưới dạng mét là:`,answer,`${cm} cm = 0,${String(cm).padStart(2,"0")} m.`,[`${m},${String((cm+1)%100).padStart(2,"0")} m`,`${m},${String((cm+13)%100).padStart(2,"0")} m`,`${m*100+cm} cm`]);
-      }
-      case 5:{
-        if(Math.random()<.5){let r=rand(3,10),answer=fmt(r*r*3.14);return mcq(type,`Diện tích hình tròn bán kính ${r} cm là:`,`${answer} cm²`,`S = r × r × 3,14 = ${r} × ${r} × 3,14 = ${answer} cm².`,[`${fmt(r*2*3.14)} cm²`,`${fmt(r*3.14)} cm²`,`${fmt(r*r*6.28)} cm²`]);}
-        let d=pick([4,6,8,10,12,14]),perimeter=d*3.14,answer=fmt(perimeter);return mcq(type,`Chu vi hình tròn có đường kính ${d} cm là:`,`${answer} cm`,`C = d × 3,14 = ${d} × 3,14 = ${answer} cm.`,[`${fmt(perimeter/2)} cm`,`${fmt(perimeter*2)} cm`,`${fmt(perimeter+3.14)} cm`]);
-      }
-      case 6:{
-        let cuts=pick([3,4,5]),seg=pick([1.5,2.2,2.5,3.2]),rem=pick([8.4,10.5,11.4,12.6]),total=cuts*seg+rem;return mcq(type,`Cuộn dây dài ${fmt(total)} m. Cắt ${cuts} đoạn, mỗi đoạn ${fmt(seg)} m. Dây còn lại dài bao nhiêu?`,`${fmt(rem)} m`,`Đã cắt ${fmt(seg)} × ${cuts} = ${fmt(seg*cuts)} m. Còn ${fmt(total)} − ${fmt(seg*cuts)} = ${fmt(rem)} m.`,[`${fmt(total-seg)} m`,`${fmt(seg*cuts)} m`,`${fmt(rem+1)} m`]);
-      }
-      case 7:{
-        if(Math.random()<.5){let s=pick([1.5,2.5,3.2,4.5,6.2]),ans=fmt(s*4);return mcq(type,`Chu vi hình vuông cạnh ${fmt(s)} m là:`,`${ans} m`,`Chu vi hình vuông = cạnh × 4 = ${fmt(s)} × 4 = ${ans} m.`,[`${fmt(s*s)} m`,`${fmt(s*2)} m`,`${fmt(s*4+2)} m`]);}
-        let base=pick([2.4,3.2,3.6,4.2,4.8]),h=pick([150,200,250,300])/100,ans=fmt(base*h/2);return mcq(type,`Tam giác có đáy ${fmt(base)} m, chiều cao ${fmt(h*100)} cm. Diện tích là:`,`${ans} m²`,`Đổi ${fmt(h*100)} cm = ${fmt(h)} m. S = (${fmt(base)} × ${fmt(h)}) : 2 = ${ans} m².`,[`${fmt(base*h)} m²`,`${fmt(base*h*10)} m²`,`${fmt(base*h/2*100)} m²`]);
-      }
-      case 8:{
-        let x=Number((rand(18,95)+rand(12,89)/100).toFixed(2)),y=Number((rand(5,45)+rand(115,895)/1000).toFixed(3)),m=Number((rand(65,140)+rand(1,9)/10).toFixed(1)),n=Number((rand(15,55)+rand(125,875)/1000).toFixed(3)),p=pick([3.75,8.25,5.06,4.15]),r=pick([2.4,.48,1.25,1.6]),d=pick([1.6,2.4,3.2,2.5]),quo=pick([22.4,23,24.3,18.5]),dividend=Number((d*quo).toFixed(3));
-        let fields=[{label:`a) ${fmt(x)} + ${fmt(y)} =`,answer:Number((x+y).toFixed(3))},{label:`b) ${fmt(m)} − ${fmt(n)} =`,answer:Number((m-n).toFixed(3))},{label:`c) ${fmt(p)} × ${fmt(r)} =`,answer:Number((p*r).toFixed(4))},{label:`d) ${fmt(dividend)} : ${fmt(d)} =`,answer:quo}];
-        return {type,prompt:"Đặt tính rồi tính. Nhập kết quả cuối cùng của từng phép tính:",fields,section:"PHẦN II. TỰ LUẬN - BÀI 1",explanation:fields.map(f=>`${f.label} <b>${fmt(f.answer)}</b>`).join("<br>"),options:null};
-      }
-      case 9:{
-        let km=rand(2,6),ha=rand(3,9),ta=rand(3,9),kg=rand(4,9),h=rand(1,3),min=rand(12,48);
-        let fields=[{label:`a) ${km} km² ${ha} ha =`,unit:"ha",answer:km*100+ha},{label:`b) ${ta} tạ ${kg} kg =`,unit:"tạ",answer:ta+kg/100},{label:`c) ${h} giờ ${min} phút =`,unit:"phút",answer:h*60+min}];
-        return {type,prompt:"Đổi đơn vị đo và điền số thích hợp vào chỗ chấm:",fields,section:"PHẦN II. TỰ LUẬN - BÀI 2",explanation:`${km} km² ${ha} ha = <b>${km*100+ha} ha</b><br>${ta} tạ ${kg} kg = <b>${fmt(ta+kg/100)} tạ</b><br>${h} giờ ${min} phút = <b>${h*60+min} phút</b>`,options:null};
-      }
-      case 10:{
-        let bags=pick([65,75,80]),each=pick([.5,.6,.8]),extra=pick([25,30,33,35]),rem=extra*each,total=(bags+extra)*each;
-        let fields=[{label:"a) Khối lượng còn lại:",unit:"kg",answer:rem},{label:"b) Số túi đóng thêm:",unit:"túi",answer:extra}];
-        return {type,prompt:`Có ${fmt(total)} kg hạt điều, đóng vào túi ${fmt(each)} kg. Sau khi đóng được ${bags} túi, hỏi còn lại bao nhiêu kg và đóng thêm được bao nhiêu túi?`,fields,section:"PHẦN II. TỰ LUẬN - BÀI 3",explanation:`Đã đóng ${fmt(each)} × ${bags} = ${fmt(each*bags)} kg.<br>Còn ${fmt(total)} − ${fmt(each*bags)} = <b>${fmt(rem)} kg</b>.<br>Đóng thêm ${fmt(rem)} : ${fmt(each)} = <b>${extra} túi</b>.`,options:null};
-      }
-      case 11:{
-        let l=pick([16,18,20]),w=pick([10,12]),x=pick([4,6]),y=pick([4,5]),ans=l*w-x*y/2;
-        let fields=[{label:"Diện tích phần còn lại:",unit:"cm²",answer:ans}];
-        return {type,prompt:`Tấm bìa hình chữ nhật dài ${l} cm, rộng ${w} cm. Cắt bỏ một tam giác vuông có hai cạnh góc vuông ${x} cm và ${y} cm. Tính diện tích phần còn lại.`,fields,section:"PHẦN II. TỰ LUẬN - BÀI 4",explanation:`Diện tích hình chữ nhật: ${l} × ${w} = ${l*w} cm².<br>Diện tích tam giác bị cắt: (${x} × ${y}) : 2 = ${x*y/2} cm².<br>Phần còn lại: ${l*w} − ${x*y/2} = <b>${ans} cm²</b>.`,options:null};
-      }
-      default:{
-        let x=rand(4,15),a=pick([2.5,3.6,1.8,4.5]),b=10-a,ans=x;
-        return {type,prompt:`Tìm x: <b>${fmt(a)} × x + ${fmt(b)} × x = ${x*10}</b>`,fields:[{label:"x =",answer:ans}],section:"PHẦN II. TỰ LUẬN - BÀI 5",explanation:`(${fmt(a)} + ${fmt(b)}) × x = ${x*10}.<br>10 × x = ${x*10}, vậy <b>x = ${x}</b>.`,options:null};
-      }
-    }
-  }
-  const fullExam=()=>topics.map((_,i)=>generate(i));
-  function showToast(message){$("toast").textContent=message;$("toast").classList.remove("hidden");setTimeout(()=>$("toast").classList.add("hidden"),2200)}
-  function stats(){ $("hearts").textContent=`❤️ ${state.hearts}`;$("stars").textContent=state.stars;$("carrots").textContent=state.carrots;persist() }
-  function mood(text,angry=false){$("speech").textContent=text;$("turtle").textContent=angry?"🐢📏":"🐢"}
-  function stopTimer(){clearInterval(state.interval);state.interval=null}
-  function exam(id,real=false){
-    stopTimer();state.exam=id;state.real=real;state.index=0;state.remedial=false;state.streak=0;state.firstCorrect=0;state.answers={};state.earnedStars=0;state.earnedCarrots=0;state.realSubmitted=false;state.exams[id]=fullExam();
-    $("examTitle").textContent=`Đề số ${id}`;$("summary").classList.add("hidden");$("questionCard").classList.remove("hidden");$("progressPanel").classList.remove("hidden");$("realNav").classList.toggle("hidden",!real);$("timer").hidden=!real;$("hearts").hidden=real;
-    $("realMode").textContent=real?"Thoát thi thật":"⏱️ Thi thật 35p";$("realMode").className=`btn ${real?"gray":"rose"}`;
-    if(state.hearts<=0)state.hearts=5;
-    if(real){state.seconds=2100;updateTimer();state.interval=setInterval(()=>{state.seconds--;updateTimer();if(state.seconds<=0)finishReal(true)},1000);mood("Bắt đầu 35 phút thi thật! Em hãy bình tĩnh hoàn thành bài nhé.")}
-    stats();render();
-  }
-  function updateTimer(){let m=Math.floor(Math.max(0,state.seconds)/60),s=Math.max(0,state.seconds)%60;$("timer").textContent=`⏳ ${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`;$("timer").style.color=state.seconds<=300?"#e11d48":""}
-  function current(){return state.remedial?generate(state.remedialType):state.exams[state.exam][state.index]}
-  function render(){
-    state.answered=false;state.choice=null;state.question=current();const q=state.question;
-    $("topic").textContent=`Dạng ${q.type+1}: ${topics[q.type]}`;
-    $("modeLabel").textContent=state.real?`⏱️ THI THẬT - ĐỀ ${state.exam}`:state.remedial?"🔥 RÈN LUYỆN CHUYÊN SÂU":`📝 Đề số ${state.exam}`;
-    $("counter").textContent=state.real?`Câu ${state.index+1} / 13 (đã làm ${Object.keys(state.answers).length}/13)`:state.remedial?`Chuỗi đúng: ${state.streak}/5`:`Câu ${state.index+1} / 13`;
-    $("bar").style.width=`${state.real?Object.keys(state.answers).length/13*100:state.remedial?state.streak/5*100:(state.index+1)/13*100}%`;
-    $("remedial").classList.toggle("hidden",!state.remedial);$("streak").textContent=state.streak;
-    $("section").textContent=q.section;$("prompt").innerHTML=q.prompt;$("feedback").classList.add("hidden");$("actions").classList.remove("hidden");
-    const area=$("answerArea");area.innerHTML="";
-    if(q.options){
-      area.className="answers";
-      q.options.forEach((v,i)=>{const b=document.createElement("button");b.type="button";b.className="answer";b.innerHTML=`<span class="letter">${"ABCD"[i]}</span><span>${esc(v)}</span>`;b.onclick=()=>{if(state.answered)return;state.choice=v;area.querySelectorAll(".answer").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");if(state.real){state.answers[state.index]={choice:v};renderNav()}};area.appendChild(b)});
-      if(state.real&&state.answers[state.index]?.choice){state.choice=state.answers[state.index].choice;area.querySelectorAll(".answer").forEach(b=>{if(b.textContent.slice(1).trim()===state.choice)b.classList.add("selected")})}
-    }else{
-      area.className="fields";q.fields.forEach((f,i)=>{let div=document.createElement("div");div.className="field";div.innerHTML=`<label>${esc(f.label)}</label><div class="row"><input type="text" inputmode="decimal" id="field${i}" placeholder="Nhập kết quả…">${f.unit?`<strong>${esc(f.unit)}</strong>`:""}</div>`;area.appendChild(div)});
-      if(state.real&&state.answers[state.index]?.values)q.fields.forEach((_,i)=>$(`field${i}`).value=state.answers[state.index].values[i]||"");
-    }
-    $("submit").classList.toggle("hidden",state.real);$("prev").classList.toggle("hidden",!state.real);$("nextReal").classList.toggle("hidden",!state.real);$("nextReal").textContent=state.index===12?"🏁 Nộp toàn bộ bài":"Lưu & tiếp ➡️";$("prev").disabled=state.index===0;
-    if(state.real)renderNav();mood(state.remedial?`Đúng liên tiếp ${state.streak}/5 câu. Em sắp vượt qua rồi!`:`Thầy Rùa đang giám sát câu ${state.index+1}. Tính cẩn thận nhé!`);
-  }
-  function saveReal(){if(!state.real)return;const q=state.question;if(q.options){if(state.choice)state.answers[state.index]={choice:state.choice}}else{const values=q.fields.map((_,i)=>$(`field${i}`)?.value||"");if(values.some(x=>x.trim()))state.answers[state.index]={values};else delete state.answers[state.index]}}
-  function renderNav(){const nav=$("navButtons");nav.innerHTML="";for(let i=0;i<13;i++){let b=document.createElement("button");b.textContent=i+1;b.className=(i===state.index?"current ":"")+(state.answers[i]?"done":"");b.onclick=()=>{saveReal();state.index=i;render()};nav.appendChild(b)}}
-  function submit(){
-    if(state.answered)return;const q=state.question;let ok;
-    if(q.options){if(!state.choice){showToast("Em hãy chọn một đáp án trước nhé!");return}ok=state.choice===q.answer;$("answerArea").querySelectorAll(".answer").forEach(b=>{b.disabled=true;const v=b.textContent.slice(1).trim();if(v===q.answer)b.classList.add("correct");else if(v===state.choice)b.classList.add("wrong")})}
-    else{let values=q.fields.map((_,i)=>$(`field${i}`).value);if(values.some(v=>!v.trim())){showToast("Em hãy điền đầy đủ các ô trống nhé!");return}ok=q.fields.every((f,i)=>close(num(values[i]),f.answer));q.fields.forEach((f,i)=>{let input=$(`field${i}`);input.disabled=true;input.style.borderColor=close(num(values[i]),f.answer)?"#22c55e":"#f43f5e"})}
-    state.answered=true;$("actions").classList.add("hidden");$("feedback").classList.remove("hidden");$("feedback").className=`feedback ${ok?"good":"bad"}`;$("feedbackTitle").textContent=ok?"🎉 Chính xác! Xuất sắc!":"🐢 Chưa chính xác rồi!";$("explanation").innerHTML=q.explanation;
-    if(ok){state.stars+=2;state.carrots++;state.earnedStars+=2;state.earnedCarrots++;if(state.remedial){state.streak++;$("reward").textContent=`+2 Sao ⭐ +1 Cà rốt 🥕 — chuỗi đúng ${state.streak}/5`}else{state.firstCorrect++;$("reward").textContent="Phần thưởng: +2 Sao Vàng ⭐ và +1 Cà rốt 🥕!"}mood("Giỏi lắm! Rùa Con tặng em một củ cà rốt giòn tan!")}
-    else{state.hearts=Math.max(0,state.hearts-1);if(!state.remedial){state.remedial=true;state.remedialType=q.type;state.streak=0;$("reward").textContent="Trừ 1 Tim ❤️. Rèn luyện đúng liên tiếp 5 câu cùng dạng để đi tiếp."}else{state.streak=0;$("reward").textContent="Chuỗi rèn luyện trở về 0/5. Đọc lời giải rồi thử lại nhé."}mood("Ôi, mình cùng xem lời giải và luyện lại nhé!",true)}
-    stats();$("continue").textContent=state.remedial&&state.streak<5?`Làm câu rèn luyện (${state.streak+1}/5) ➡️`:"Câu tiếp theo ➡️";
-  }
-  function next(){
-    if(state.remedial){if(state.streak>=5){state.remedial=false;state.streak=0;state.index++}}
-    else state.index++;
-    if(state.index>=13)summary();else render();
-  }
-  function summary(){
-    $("questionCard").classList.add("hidden");$("progressPanel").classList.add("hidden");$("summary").classList.remove("hidden");state.completed.add(state.exam);state.stars+=10;state.carrots+=5;stats();
-    const score=(state.firstCorrect/13*10).toFixed(1).replace(".",",");$("score").textContent=`${score}/10`;$("sumStars").textContent=`+${state.earnedStars+10} ⭐`;$("sumCarrots").textContent=`+${state.earnedCarrots+5} 🥕`;$("badge").textContent=`Hoàn thành đề ${state.exam}`;$("summaryTitle").textContent="CHÚC MỪNG EM HOÀN THÀNH BỘ ĐỀ!";$("summaryText").textContent="Giám thị Rùa Con rất tự hào về sự kiên trì của em!";$("review").innerHTML="";mood("Hoan hô! Em đã chinh phục trọn vẹn bộ đề!");persist()
-  }
-  function finishReal(timeout=false){
-    if(state.realSubmitted)return;saveReal();state.realSubmitted=true;stopTimer();let total=0,correct=0,review=[];
-    state.exams[state.exam].forEach((q,i)=>{let saved=state.answers[i],points=0,answerDisplay="",userDisplay="Bỏ trống";
-      if(q.options){answerDisplay=esc(q.answer);if(saved?.choice){userDisplay=esc(saved.choice);if(saved.choice===q.answer){points=weights[i];correct++}}}
-      else if(saved?.values){let right=0;userDisplay=q.fields.map((f,j)=>{let v=saved.values[j]||"";if(close(num(v),f.answer))right++;return `${esc(v||"trống")} ${esc(f.unit||"")}`}).join(", ");answerDisplay=q.fields.map(f=>`${esc(fmt(f.answer))} ${esc(f.unit||"")}`).join(", ");if(right===q.fields.length)correct++;points=weights[i]*right/q.fields.length}
-      total+=points;review.push(`<div class="panel"><b>Câu ${i+1} — ${esc(topics[i])}: ${fmt(points)}/${fmt(weights[i])} điểm</b><p>Đáp án của em: ${userDisplay}</p><p>Đáp án đúng: ${answerDisplay}</p><div class="explanation">${q.explanation}</div></div>`);
-    });
-    const bonus=Math.round(total*2);state.stars+=bonus;state.carrots+=correct;state.completed.add(state.exam);stats();
-    $("questionCard").classList.add("hidden");$("progressPanel").classList.add("hidden");$("summary").classList.remove("hidden");$("score").textContent=`${fmt(total)}/10`;$("sumStars").textContent=`+${bonus} ⭐`;$("sumCarrots").textContent=`+${correct} 🥕`;$("badge").textContent=total>=8?"Giỏi xuất sắc":total>=5?"Đạt yêu cầu":"Cần luyện thêm";$("summaryTitle").textContent="ĐÃ HOÀN THÀNH BÀI THI!";$("summaryText").textContent=timeout?"Hết giờ! Bài thi đã được tự động thu và chấm điểm.":`Em đạt ${fmt(total)}/10 điểm.`;$("review").innerHTML=`<h2>📝 Bảng chấm điểm & đáp án</h2>${review.join("")}`;mood(`Thầy Rùa đã chấm xong: em đạt ${fmt(total)}/10 điểm!`);
-  }
-  function pickExam(){const grid=$("examGrid");grid.innerHTML="";for(let i=1;i<=10;i++){let b=document.createElement("button");b.className=`btn ${state.completed.has(i)?"green":"blue"}`;b.textContent=`${state.completed.has(i)?"✅ ":"📘 "}Đề số ${i}`;b.onclick=()=>{$("examDialog").close();exam(i,state.real)};grid.appendChild(b)}$("examDialog").showModal()}
-  function collection(){ $("collectionStars").textContent=`${state.stars} ⭐`;$("collectionCarrots").textContent=`${state.carrots} 🥕`;$("collectionExams").textContent=`${state.completed.size}/10`;const badges=[["🥉","Tân binh","Hoàn thành một đề",state.completed.size>=1],["🥈","Chăm chỉ","Hoàn thành 5 đề",state.completed.size>=5],["🥇","Siêu sao Toán học","Hoàn thành cả 10 đề",state.completed.size>=10],["🥕","Bạn thân Rùa Con","Tích lũy 20 cà rốt",state.carrots>=20]];$("badgeList").innerHTML=badges.map(b=>`<div class="panel">${b[3]?"":"🔒 "}${b[0]} <b>${b[1]}</b> — ${b[2]}</div>`).join("");$("collectionDialog").showModal()}
-  $("submit").onclick=submit;$("continue").onclick=next;$("examPicker").onclick=pickExam;$("summaryPicker").onclick=pickExam;$("closeDialog").onclick=()=>$("examDialog").close();$("collection").onclick=collection;$("closeCollection").onclick=()=>$("collectionDialog").close();$("finishExam").onclick=()=>finishReal(false);$("prev").onclick=()=>{saveReal();state.index=Math.max(0,state.index-1);render()};$("nextReal").onclick=()=>{saveReal();if(state.index===12)finishReal(false);else{state.index++;render()}};
-  $("realMode").onclick=()=>{if(state.real){stopTimer();exam(state.exam,false)}else exam(state.exam,true)};$("restart").onclick=()=>exam(state.exam,state.real);
-  exam(1,false);
-})();
-</script>
+
+    <!-- Khu vực chính của Game -->
+    <main class="max-w-5xl mx-auto px-3 py-4">
+        <!-- Thanh tiến độ Đề Thi hoặc Chế độ Rèn Luyện 5 Câu -->
+        <div id="progress-container" class="bg-white rounded-2xl p-3 sm:p-4 shadow-md border-2 border-sky-200 mb-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <div class="flex items-center gap-2">
+                    <span id="mode-badge" class="bg-sky-500 text-white text-xs sm:text-sm font-extrabold px-3 py-1 rounded-full uppercase tracking-wide">
+                        📝 Đang làm Đề Thi
+                    </span>
+                    <span id="question-counter" class="font-extrabold text-slate-700 text-sm sm:text-base">
+                        Câu 1 / 13
+                    </span>
+                </div>
+                <span id="topic-tag" class="bg-indigo-100 text-indigo-800 text-xs sm:text-sm font-bold px-3 py-1 rounded-xl">
+                    Dạng 1: Giá trị chữ số thập phân
+                </span>
+            </div>
+
+            <!-- Thanh progress bar -->
+            <div class="w-full bg-slate-200 h-3.5 rounded-full overflow-hidden p-0.5">
+                <div id="progress-bar" class="bg-gradient-to-r from-emerald-400 to-teal-500 h-full rounded-full transition-all duration-500" style="width: 7.7%;"></div>
+            </div>
+
+            <!-- Khung cảnh báo Chế độ Phạt / Rèn Luyện 5 Câu -->
+            <div id="remedial-banner" class="hidden mt-3 bg-rose-50 border-2 border-rose-400 rounded-xl p-2.5 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2 text-rose-800 font-extrabold text-xs sm:text-sm">
+                    <span class="text-xl">🚨</span>
+                    <span>PHẠT RÈN LUYỆN: Em vừa làm sai dạng này! Phải làm đúng liên tiếp 5 câu cùng dạng mới được đi tiếp:</span>
+                </div>
+                <div class="flex items-center gap-1.5" id="remedial-dots">
+                    <span class="w-6 h-6 rounded-full bg-slate-200 border-2 border-rose-400 flex items-center justify-center text-xs font-black">1</span>
+                    <span class="w-6 h-6 rounded-full bg-slate-200 border-2 border-rose-400 flex items-center justify-center text-xs font-black">2</span>
+                    <span class="w-6 h-6 rounded-full bg-slate-200 border-2 border-rose-400 flex items-center justify-center text-xs font-black">3</span>
+                    <span class="w-6 h-6 rounded-full bg-slate-200 border-2 border-rose-400 flex items-center justify-center text-xs font-black">4</span>
+                    <span class="w-6 h-6 rounded-full bg-slate-200 border-2 border-rose-400 flex items-center justify-center text-xs font-black">5</span>
+                </div>
+            </div>
+
+            <!-- Bảng điều hướng 13 câu cho chế độ Thi Thật 35 phút -->
+            <div id="real-exam-nav" class="hidden mt-3 pt-3 border-t-2 border-slate-100">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <span class="text-xs sm:text-sm font-extrabold text-slate-600">📋 Danh sách 13 câu (Đủ 13 dạng - Bấm vào số câu để làm hoặc kiểm tra lại):</span>
+                    <button onclick="finishRealExam(false)" class="btn-3d bg-rose-600 hover:bg-rose-700 text-white font-black text-xs sm:text-sm px-4 py-1.5 rounded-xl">
+                        🏁 NỘP TOÀN BỘ BÀI THI
+                    </button>
+                </div>
+                <div id="real-exam-q-buttons" class="flex flex-wrap gap-1.5"></div>
+            </div>
+        </div>
+
+        <!-- Thẻ Câu Hỏi -->
+        <div id="question-card" class="bg-white rounded-3xl p-4 sm:p-7 shadow-xl border-4 border-amber-300 relative">
+            <!-- Nội dung câu hỏi -->
+            <div id="question-header" class="mb-4">
+                <div class="inline-block bg-amber-100 text-amber-900 font-extrabold text-xs sm:text-sm px-3 py-1 rounded-lg mb-2" id="question-section-label">
+                    PHẦN I. TRẮC NGHIỆM
+                </div>
+                <h2 id="question-prompt" class="text-lg sm:text-xl font-extrabold text-slate-800 leading-relaxed">
+                    Đang tải câu hỏi...
+                </h2>
+            </div>
+
+            <!-- Hình minh họa SVG (nếu có - Dạng 12) -->
+            <div id="question-visual" class="hidden my-4 flex justify-center bg-slate-50 border-2 border-dashed border-slate-300 rounded-2xl p-4"></div>
+
+            <!-- Khu vực Trả lời (Trắc nghiệm 4 đáp án HOẶC Tự luận điền ô trống) -->
+            <div id="answer-area" class="mt-4"></div>
+
+            <!-- Nút Nộp Bài -->
+            <div id="submit-container" class="mt-6 flex flex-wrap items-center justify-between gap-3">
+                <p class="text-xs sm:text-sm text-slate-500 font-semibold italic">
+                    💡 Mẹo: Số thập phân dùng dấu phẩy (ví dụ: 12,5) hoặc dấu chấm đều được chấp nhận!
+                </p>
+                <div class="flex items-center gap-2 ml-auto">
+                    <button id="btn-real-prev" onclick="navigateRealQuestion(-1)" class="hidden btn-3d bg-slate-200 hover:bg-slate-300 text-slate-800 font-black text-sm sm:text-base px-4 py-3 rounded-2xl">
+                        ⬅️ Câu trước
+                    </button>
+                    <button id="btn-real-next" onclick="navigateRealQuestion(1)" class="hidden btn-3d bg-sky-500 hover:bg-sky-600 text-white font-black text-sm sm:text-base px-5 py-3 rounded-2xl">
+                        Lưu & Câu sau ➡️
+                    </button>
+                    <button id="btn-submit" onclick="submitAnswer()" class="btn-3d bg-emerald-500 hover:bg-emerald-600 text-white font-black text-base sm:text-lg px-7 py-3 rounded-2xl flex items-center gap-2">
+                        <span>✅</span>
+                        <span>NỘP BÀI</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Khu vực Kết quả & Lời giải chi tiết sau khi nộp -->
+            <div id="feedback-box" class="hidden mt-6 rounded-2xl p-4 sm:p-5 border-2 transition-all">
+                <div class="flex items-start gap-3">
+                    <div id="feedback-icon" class="text-3xl sm:text-4xl">🎉</div>
+                    <div class="flex-1">
+                        <h3 id="feedback-title" class="text-lg sm:text-xl font-black mb-1">Chính xác!</h3>
+                        <p id="feedback-reward" class="text-sm font-bold mb-3"></p>
+                        <div class="bg-white/90 rounded-xl p-3.5 border border-slate-200 text-sm sm:text-base text-slate-700 space-y-1.5" id="feedback-explanation">
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-4 flex justify-end">
+                    <button id="btn-next" onclick="nextStep()" class="btn-3d bg-sky-500 hover:bg-sky-600 text-white font-black text-base sm:text-lg px-6 py-2.5 rounded-2xl flex items-center gap-2">
+                        <span id="btn-next-text">Câu tiếp theo</span>
+                        <span>➡️</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Màn hình Tổng Kết Bộ Đề -->
+        <div id="summary-card" class="hidden bg-white rounded-3xl p-6 sm:p-8 shadow-xl border-4 border-emerald-400 text-center">
+            <div class="text-6xl mb-3">🏆🐢🎉</div>
+            <h2 class="text-2xl sm:text-3xl font-black text-emerald-700 mb-2">CHÚC MỪNG EM HOÀN THÀNH BỘ ĐỀ!</h2>
+            <p id="summary-subtitle" class="text-slate-600 font-bold text-base sm:text-lg mb-6">
+                Giám thị Rùa Con rất tự hào về sự kiên trì của em!
+            </p>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-2xl mx-auto mb-6">
+                <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-3">
+                    <div class="text-2xl font-black text-amber-600" id="sum-score">10/10</div>
+                    <div class="text-xs font-bold text-slate-500">Điểm đánh giá</div>
+                </div>
+                <div class="bg-yellow-50 border-2 border-yellow-300 rounded-2xl p-3">
+                    <div class="text-2xl font-black text-yellow-600" id="sum-stars">+15 ⭐</div>
+                    <div class="text-xs font-bold text-slate-500">Sao đạt được</div>
+                </div>
+                <div class="bg-orange-50 border-2 border-orange-300 rounded-2xl p-3">
+                    <div class="text-2xl font-black text-orange-600" id="sum-carrots">+10 🥕</div>
+                    <div class="text-xs font-bold text-slate-500">Cà rốt tặng Rùa</div>
+                </div>
+                <div class="bg-purple-50 border-2 border-purple-300 rounded-2xl p-3">
+                    <div class="text-2xl font-black text-purple-600" id="sum-badge">Huy hiệu Vàng</div>
+                    <div class="text-xs font-bold text-slate-500">Danh hiệu mới</div>
+                </div>
+            </div>
+            <div class="flex flex-wrap justify-center gap-3">
+                <button onclick="openExamModal()" class="btn-3d bg-amber-400 hover:bg-amber-500 text-amber-950 font-black px-6 py-3 rounded-2xl text-base">
+                    📚 Chọn Bộ Đề Khác (1 - 10)
+                </button>
+                <button onclick="restartCurrentExam()" class="btn-3d bg-emerald-500 hover:bg-emerald-600 text-white font-black px-6 py-3 rounded-2xl text-base">
+                    🔄 Làm Lại Đề Này (Số Liệu Mới)
+                </button>
+            </div>
+
+            <!-- Bảng chấm điểm & đáp án chi tiết từng câu sau khi Thi Thật 35 phút -->
+            <div id="real-exam-review" class="hidden mt-8 text-left border-t-4 border-slate-200 pt-6">
+                <h3 class="text-xl font-black text-slate-800 mb-4 flex items-center gap-2">
+                    <span>📝</span> Bảng Chấm Điểm & Đáp Án Chi Tiết 13 Câu:
+                </h3>
+                <div id="real-exam-review-list" class="space-y-4"></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal Chọn 10 Bộ Đề -->
+    <div id="exam-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-3">
+        <div class="bg-white rounded-3xl max-w-2xl w-full p-5 sm:p-6 border-4 border-amber-400 shadow-2xl max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-xl sm:text-2xl font-black text-slate-800 flex items-center gap-2">
+                    <span>📚</span> Chọn Bộ Đề Ôn Thi Toán Lớp 5
+                </h3>
+                <button onclick="closeExamModal()" class="bg-slate-100 hover:bg-slate-200 text-slate-600 font-black w-9 h-9 rounded-full">✕</button>
+            </div>
+            <p class="text-sm text-slate-600 font-semibold mb-4">
+                Mỗi bộ đề gồm đầy đủ <strong>13 dạng toán trọng tâm cuối học kì 1</strong> (chuẩn cấu trúc đề I.5, I.6, I.7) với hệ thống sinh số liệu thông minh không trùng lặp!
+            </p>
+            <div id="exam-grid" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5"></div>
+        </div>
+    </div>
+
+    <!-- Modal Kho Báu Phần Thưởng -->
+    <div id="collection-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-3">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-5 sm:p-6 border-4 border-purple-400 shadow-2xl">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-xl sm:text-2xl font-black text-purple-800 flex items-center gap-2">
+                    <span>🏆</span> Kho Báu Của Bé & Rùa Con
+                </h3>
+                <button onclick="closeCollectionModal()" class="bg-slate-100 hover:bg-slate-200 text-slate-600 font-black w-9 h-9 rounded-full">✕</button>
+            </div>
+            <div class="bg-purple-50 rounded-2xl p-4 mb-4 flex items-center justify-around text-center border-2 border-purple-200">
+                <div>
+                    <div class="text-2xl font-black text-yellow-600" id="modal-stars">0 ⭐</div>
+                    <div class="text-xs font-bold text-slate-500">Sao Vàng</div>
+                </div>
+                <div>
+                    <div class="text-2xl font-black text-orange-600" id="modal-carrots">0 🥕</div>
+                    <div class="text-xs font-bold text-slate-500">Cà Rốt</div>
+                </div>
+                <div>
+                    <div class="text-2xl font-black text-emerald-600" id="modal-completed">0/10</div>
+                    <div class="text-xs font-bold text-slate-500">Đề đã xong</div>
+                </div>
+            </div>
+            <h4 class="font-extrabold text-slate-700 mb-2 text-sm">Bộ sưu tập Huy Hiệu Mở Khóa:</h4>
+            <div id="badges-list" class="grid grid-cols-2 gap-2.5 text-sm"></div>
+        </div>
+    </div>
+
+    <script>
+        /* =========================================================================
+           1. HỆ THỐNG ÂM THANH WEB AUDIO API (KHÔNG CẦN FILE NGOÀI)
+           ========================================================================= */
+        let soundEnabled = true;
+        let audioCtx = null;
+
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            document.getElementById('btn-sound').textContent = soundEnabled ? '🔊' : '🔇';
+            if (soundEnabled) {
+                initAudio();
+                playTone(523.25, 'sine', 0.1, 0.1);
+            }
+        }
+
+        function playTone(freq, type = 'sine', duration = 0.15, vol = 0.15, delay = 0) {
+            if (!soundEnabled) return;
+            try {
+                initAudio();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+                gain.gain.setValueAtTime(vol, audioCtx.currentTime + delay);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + duration);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(audioCtx.currentTime + delay);
+                osc.stop(audioCtx.currentTime + delay + duration);
+            } catch (e) {}
+        }
+
+        function playSoundCorrect() {
+            playTone(523.25, 'triangle', 0.12, 0.2, 0);      // C5
+            playTone(659.25, 'triangle', 0.12, 0.2, 0.1);    // E5
+            playTone(783.99, 'triangle', 0.15, 0.22, 0.2);   // G5
+            playTone(1046.50, 'triangle', 0.3, 0.25, 0.3);   // C6
+        }
+
+        function playSoundWrong() {
+            playTone(300, 'sawtooth', 0.2, 0.18, 0);
+            playTone(220, 'sawtooth', 0.35, 0.2, 0.18);
+        }
+
+        function playSoundFanfare() {
+            const notes = [523.25, 659.25, 783.99, 1046.50, 783.99, 1046.50];
+            notes.forEach((n, idx) => playTone(n, 'triangle', 0.18, 0.22, idx * 0.12));
+        }
+
+        /* =========================================================================
+           2. TIỆN ÍCH TOÁN HỌC & ĐỊNH DẠNG SỐ VIỆT NAM (DẤU PHẨY)
+           ========================================================================= */
+        function randInt(min, max) {
+            return Math.floor(Math.random() * (max - min + 1)) + min;
+        }
+        function pickRandom(arr) {
+            return arr[Math.floor(Math.random() * arr.length)];
+        }
+        function shuffle(arr) {
+            const a = [...arr];
+            for (let i = a.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [a[i], a[j]] = [a[j], a[i]];
+            }
+            return a;
+        }
+        // Định dạng số thập phân chuẩn dấu phẩy Việt Nam, loại bỏ số 0 vô nghĩa ở đuôi
+        function fmt(num, maxDec = 4) {
+            const rounded = Number(Math.round(num + 'e' + maxDec) + 'e-' + maxDec);
+            return rounded.toString().replace('.', ',');
+        }
+        // Chuẩn hóa chuỗi người dùng nhập để so sánh số học chính xác
+        function parseVNNumber(str) {
+            if (!str) return NaN;
+            const cleaned = str.toString().trim().replace(/\s+/g, '').replace(',', '.');
+            return Number(cleaned);
+        }
+        function isClose(a, b, eps = 0.0005) {
+            return !isNaN(a) && !isNaN(b) && Math.abs(a - b) <= eps;
+        }
+
+        /* =========================================================================
+           3. BỘ SINH 13 DẠNG TOÁN CHUẨN XÁC THEO 8 ẢNH ĐỀ ÔN TẬP (I.5, I.6, I.7)
+           ========================================================================= */
+        const TOPIC_NAMES = [
+            "Dạng 1: Giá trị chữ số & Hỗn số thập phân",
+            "Dạng 2: So sánh, sắp xếp & Làm tròn số thập phân",
+            "Dạng 3: Đổi đơn vị đo diện tích",
+            "Dạng 4: Tính thuận tiện & Tính nhẩm số thập phân",
+            "Dạng 5: Đổi đơn vị thời gian, khối lượng, độ dài",
+            "Dạng 6: Chu vi & Diện tích hình tròn",
+            "Dạng 7: Toán lời văn 1 bước tính",
+            "Dạng 8: Chu vi & Diện tích hình vuông, tam giác",
+            "Dạng 9: Tự luận - Đặt tính rồi tính (Cộng, Trừ, Nhân, Chia)",
+            "Dạng 10: Tự luận - Đổi 4 đơn vị đo hỗn hợp",
+            "Dạng 11: Tự luận - Toán lời văn nhiều bước tính",
+            "Dạng 12: Tự luận - Hình học cắt ghép có hình vẽ",
+            "Dạng 13: Tự luận - Tìm chữ số / Tìm x nâng cao"
+        ];
+
+        function generateQuestionByType(typeIndex) {
+            switch (typeIndex) {
+                /* DẠNG 1: Giá trị chữ số theo hàng trong số thập phân hoặc hỗn số -> số thập phân */
+                case 0: {
+                    if (Math.random() < 0.55) {
+                        const intPart = randInt(12, 98);
+                        const digits = shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9]).slice(0, 3);
+                        const numStr = `${intPart},${digits[0]}${digits[1]}${digits[2]}`;
+                        const pos = randInt(0, 2);
+                        const targetDigit = digits[pos];
+                        const places = ["Hàng phần mười", "Hàng phần trăm", "Hàng phần nghìn"];
+                        const correct = places[pos];
+                        const options = shuffle(["Hàng đơn vị", "Hàng phần mười", "Hàng phần trăm", "Hàng phần nghìn"]);
+                        return {
+                            typeIndex,
+                            section: "PHẦN I. TRẮC NGHIỆM",
+                            format: "mcq",
+                            prompt: `Trong số thập phân <strong>${numStr}</strong>, chữ số <strong>${targetDigit}</strong> thuộc hàng nào?`,
+                            options,
+                            answer: correct,
+                            explanation: `Trong số thập phân <strong>${numStr}</strong>: phần nguyên là ${intPart}, sau dấu phẩy lần lượt từ trái sang phải là: chữ số ${digits[0]} (hàng phần mười), chữ số ${digits[1]} (hàng phần trăm), chữ số ${digits[2]} (hàng phần nghìn).<br>👉 Vậy chữ số <strong>${targetDigit}</strong> thuộc <strong>${correct}</strong>.`
+                        };
+                    } else {
+                        const whole = randInt(3, 19);
+                        const subType = randInt(0, 2);
+                        let num, den, correct, distractors;
+                        if (subType === 0) {
+                            num = randInt(1, 9); den = 10;
+                            correct = `${whole},${num}`;
+                            distractors = [`${whole},0${num}`, `${whole},00${num}`, `${whole}${num},1`];
+                        } else if (subType === 1) {
+                            num = randInt(1, 9); den = 100;
+                            correct = `${whole},0${num}`;
+                            distractors = [`${whole},${num}`, `${whole},00${num}`, `${whole},${num}0`];
+                        } else {
+                            num = randInt(11, 89); den = 1000;
+                            correct = `${whole},0${num}`;
+                            distractors = [`${whole},${num}`, `${whole},00${num}`, `${whole},${num}0`];
+                        }
+                        return {
+                            typeIndex,
+                            section: "PHẦN I. TRẮC NGHIỆM",
+                            format: "mcq",
+                            prompt: `Hỗn số <strong>${whole}</strong> <span class="math-fraction"><span class="num">${num}</span><span class="den">${den}</span></span> được viết dưới dạng số thập phân là:`,
+                            options: shuffle([correct, ...distractors]),
+                            answer: correct,
+                            explanation: `Ta có: <span class="math-fraction"><span class="num">${num}</span><span class="den">${den}</span></span> = ${correct.replace(whole + ',', '0,')}.<br>👉 Cộng với phần nguyên ${whole}, ta được số thập phân là <strong>${correct}</strong>.`
+                        };
+                    }
+                }
+
+                /* DẠNG 2: So sánh, sắp xếp dãy số hoặc làm tròn số thập phân */
+                case 1: {
+                    const variant = randInt(0, 2);
+                    if (variant === 0) {
+                        const base = randInt(10, 45);
+                        const d1 = randInt(1, 4);
+                        const d2 = randInt(5, 8);
+                        const s1 = `${base},0${d2}${randInt(1, 9)}`;
+                        const s2 = `${base},0${d2 + 1}`;
+                        const s3 = `${base},${d1}0${randInt(1, 9)}`;
+                        const s4 = `${base},${d2}`;
+                        const sorted = `${s1}; ${s2}; ${s3}; ${s4}`;
+                        const optB = `${s2}; ${s1}; ${s3}; ${s4}`;
+                        const optC = `${s1}; ${s2}; ${s4}; ${s3}`;
+                        const optD = `${s4}; ${s3}; ${s2}; ${s1}`;
+                        return {
+                            typeIndex,
+                            section: "PHẦN I. TRẮC NGHIỆM",
+                            format: "mcq",
+                            prompt: `Dãy số nào dưới đây được viết theo thứ tự từ <strong>bé đến lớn</strong>?`,
+                            options: shuffle([sorted, optB, optC, optD]),
+                            answer: sorted,
+                            explanation: `So sánh từng hàng từ trái sang phải (hàng phần mười rồi đến hàng phần trăm):<br>${s1} < ${s2} < ${s3} < ${s4}.<br>👉 Dãy đúng là: <strong>${sorted}</strong>.`
+                        };
+                    } else if (variant === 1) {
+                        const whole = randInt(4, 15);
+                        const tenth = randInt(1, 8);
+                        const mid = `${whole},${tenth}${randInt(1, 9)}`;
+                        const d1 = `${whole},${tenth + 1}${randInt(1, 5)}`;
+                        const d2 = `${whole},${tenth}`;
+                        const d3 = `${whole},${tenth - 1}${randInt(5, 9)}`;
+                        return {
+                            typeIndex,
+                            section: "PHẦN I. TRẮC NGHIỆM",
+                            format: "mcq",
+                            prompt: `Số thập phân nào thích hợp điền vào chỗ chấm: <strong>${whole},${tenth} < ... < ${whole},${tenth + 1}</strong>?`,
+                            options: shuffle([mid, d1, d2, d3]),
+                            answer: mid,
+                            explanation: `Ta viết thêm chữ số 0 vào tận cùng bên phải phần thập phân: ${whole},${tenth}0 < ... < ${whole},${tenth + 1}0.<br>👉 Số nằm giữa hai số này là <strong>${mid}</strong>.`
+                        };
+                    } else {
+                        const whole = randInt(12, 65);
+                        const tenth = randInt(1, 8);
+                        const hundredth = pickRandom([2, 3, 4, 6, 7, 8]);
+                        const thousandth = randInt(1, 9);
+                        const numStr = `${whole},${tenth}${hundredth}${thousandth}`;
+                        const roundedTenth = hundredth >= 5 ? tenth + 1 : tenth;
+                        const correct = `${whole},${roundedTenth}`;
+                        const distractors = [
+                            `${whole},${hundredth >= 5 ? tenth : tenth + 1}`,
+                            `${whole},${tenth}${hundredth}`,
+                            `${whole},${tenth}${hundredth + 1}`
+                        ];
+                        return {
+                            typeIndex,
+                            section: "PHẦN I. TRẮC NGHIỆM",
+                            format: "mcq",
+                            prompt: `Làm tròn số thập phân <strong>${numStr}</strong> đến <strong>hàng phần mười</strong>, ta được:`,
+                            options: shuffle([correct, ...distractors]),
+                            answer: correct,
+                            explanation: `Chữ số hàng phần trăm của số ${numStr} là <strong>${hundredth}</strong> (${hundredth >= 5 ? 'lớn hơn hoặc bằng 5 nên làm tròn lên' : 'bé hơn 5 nên giữ nguyên chữ số hàng phần mười'}).<br>👉 Kết quả làm tròn đến hàng phần mười là <strong>${correct}</strong>.`
+                        };
+                    }
+                }
+
+                /* DẠNG 3: Đổi đơn vị đo diện tích */
+                case 2: {
+                    const mode = randInt(0, 2);
+                    if (mode === 0) {
+                        // km2 -> ha (1 km2 = 100 ha)
+                        const val = pickRandom([0.025, 0.045, 0.15, 0.38, 1.25, 2.04]);
+                        const ans = fmt(val * 100);
+                        const opts = shuffle([
+                            `${ans} ha`,
+                            `${fmt(val * 10)} ha`,
+                            `${fmt(val * 1000)} ha`,
+                            `${fmt(val * 10000)} ha`
+                        ]);
+                        return {
+                            typeIndex,
+                            section: "PHẦN I. TRẮC NGHIỆM",
+                            format: "mcq",
+                            prompt: `Số thích hợp điền vào chỗ chấm: <strong>${fmt(val)} km² = ... ha</strong> là:`,
+                            options: opts,
+                            answer: `${ans} ha`,
+                            explanation: `Vì 1 km² = 100 ha nên ta lấy ${fmt(val)} × 100 = <strong>${ans} ha</strong>.`
+                        };
+                    } else if (mode === 1) {
+                        // ha -> m2 (1 ha = 10000 m2)
+                        const val = pickRandom([0.25, 0.45, 0.75, 1.2, 3.5]);
+                        const ans = fmt(val * 10000);
+                        const opts = shuffle([
+                            `${ans} m²`,
+                            `${fmt(val * 100)} m²`,
+                            `${fmt(val * 1000)} m²`,
+                            `${fmt(val * 100000)} m²`
+                        ]);
+                        return {
+                            typeIndex,
+                            section: "PHẦN I. TRẮC NGHIỆM",
+                            format: "mcq",
+                            prompt: `<strong>${fmt(val)} ha</strong> bằng bao nhiêu mét vuông?`,
+                            options: opts,
+                            answer: `${ans} m²`,
+                            explanation: `Vì 1 ha = 10 000 m² nên ta lấy ${fmt(val)} × 10 000 = <strong>${ans} m²</strong>.`
+                        };
+                    } else {
+                        // m2 dm2 -> m2
+                        const m2 = randInt(2, 15);
+                        const dm2 = randInt(3, 9);
+                        const ans = `${m2},0${dm2} m²`;
+                        const opts = shuffle([
+                            ans,
+                            `${m2},${dm2} m²`,
+                            `${m2},00${dm2} m²`,
+                            `${m2}${dm2} m²`
+                        ]);
+                        return {
+                            typeIndex,
+                            section: "PHẦN I. TRẮC NGHIỆM",
+                            format: "mcq",
+                            prompt: `Viết số đo <strong>${m2} m² ${dm2} dm²</strong> dưới dạng số thập phân có đơn vị mét vuông:`,
+                            options: opts,
+                            answer: ans,
+                            explanation: `Ta có ${dm2} dm² = <span class="math-fraction"><span class="num">${dm2}</span><span class="den">100</span></span> m² = 0,0${dm2} m².<br>👉 Vậy ${m2} m² ${dm2} dm² = <strong>${ans}</strong>.`
+                        };
+                    }
+                }
+
+                /* DẠNG 4: Tính thuận tiện / Tính nhẩm số thập phân */
+                case 3: {
+                    const type = randInt(0, 2);
+                    if (type === 0) {
+                        // (a + b) * c với a + b tròn chục/đơn vị
+                        const pairs = [[1.25, 0.75], [2.4, 7.6], [3.65, 6.35], [4.2, 5.8], [1.75, 3.25]];
+                        const [a, b] = pickRandom(pairs);
+                        const c = pickRandom([4, 6, 8, 9, 12]);
+                        const res = (a + b) * c;
+                        return {
+                            typeIndex,
+                            section: "PHẦN I. TRẮC NGHIỆM",
+                            format: "mcq",
+                            prompt: `Tính thuận tiện: <strong>(${fmt(a)} + ${fmt(b)}) × ${c}</strong> bằng:`,
+                            options: shuffle([fmt(res), fmt(res + 2), fmt(res - 2), fmt(res + 4)]),
+                            answer: fmt(res),
+                            explanation: `Ta nhóm trong ngoặc trước: ${fmt(a)} + ${fmt(b)} = ${fmt(a + b)}.<br>👉 Sau đó lấy ${fmt(a + b)} × ${c} = <strong>${fmt(res)}</strong>.`
+                        };
+                    } else if (type === 1) {
+                        // Chia cho 0,1 hoặc 0,25 hoặc 0,5
+                        const div = pickRandom([0.1, 0.25, 0.5]);
+                        const base = pickRandom([12.5, 24.8, 45.6, 84.2, 94.5, 7.5]);
+                        const res = base / div;
+                        return {
+                            typeIndex,
+                            section: "PHẦN I. TRẮC NGHIỆM",
+                            format: "mcq",
+                            prompt: `Giá trị của phép tính <strong>${fmt(base)} : ${fmt(div)}</strong> là:`,
+                            options: shuffle([fmt(res), fmt(base * div), fmt(base), fmt(res / 10)]),
+                            answer: fmt(res),
+                            explanation: `Chia một số cho ${fmt(div)} chính là nhân số đó với ${Math.round(1 / div)}.<br>👉 ${fmt(base)} × ${Math.round(1 / div)} = <strong>${fmt(res)}</strong>.`
+                        };
+                    } else {
+                        // Nhân với 100 hoặc 0,01
+                        const num = pickRandom([1.65, 2.34, 5.08, 14.2, 36.7]);
+                        const res = num * 100;
+                        return {
+                            typeIndex,
+                            section: "PHẦN I. TRẮC NGHIỆM",
+                            format: "mcq",
+                            prompt: `Kết quả của phép nhân nhẩm <strong>${fmt(num)} × 100</strong> là:`,
+                            options: shuffle([fmt(res), fmt(num * 10), fmt(num * 1000), fmt(num / 100)]),
+                            answer: fmt(res),
+                            explanation: `Khi nhân một số thập phân với 100, ta chỉ việc chuyển dấu phẩy của số đó sang bên phải hai chữ số.<br>👉 ${fmt(num)} × 100 = <strong>${fmt(res)}</strong>.`
+                        };
+                    }
+                }
+
+                /* DẠNG 5: Đổi đơn vị thời gian, khối lượng, độ dài sang số thập phân */
+                case 4: {
+                    const choice = randInt(0, 2);
+                    if (choice === 0) {
+                        // giờ -> phút (0,35 giờ = 21 phút)
+                        const hours = pickRandom([0.25, 0.35, 0.4, 0.45, 0.65, 0.75, 1.2]);
+                        const mins = Math.round(hours * 60);
+                        return {
+                            typeIndex,
+                            section: "PHẦN I. TRẮC NGHIỆM",
+                            format: "mcq",
+                            prompt: `<strong>${fmt(hours)} giờ</strong> bằng bao nhiêu phút?`,
+                            options: shuffle([`${mins} phút`, `${Math.round(hours * 100)} phút`, `${mins + 10} phút`, `${Math.round(hours * 600)} phút`]),
+                            answer: `${mins} phút`,
+                            explanation: `Vì 1 giờ = 60 phút nên ta lấy ${fmt(hours)} × 60 = <strong>${mins} phút</strong>.`
+                        };
+                    } else if (choice === 1) {
+                        // m cm -> m
+                        const m = randInt(3, 18);
+                        const cm = randInt(12, 85);
+                        const ans = `${m},${cm} m`;
+                        return {
+                            typeIndex,
+                            section: "PHẦN I. TRẮC NGHIỆM",
+                            format: "mcq",
+                            prompt: `<strong>${m} m ${cm} cm</strong> được viết dưới dạng số đo có đơn vị mét là:`,
+                            options: shuffle([ans, `${m},0${cm} m`, `${m}${cm} m`, `${m},${cm} cm`]),
+                            answer: ans,
+                            explanation: `Ta có ${cm} cm = <span class="math-fraction"><span class="num">${cm}</span><span class="den">100</span></span> m = 0,${cm} m.<br>👉 Vậy ${m} m ${cm} cm = <strong>${ans}</strong>.`
+                        };
+                    } else {
+                        // tấn -> kg
+                        const tan = pickRandom([0.45, 0.53, 0.78, 1.25, 2.06]);
+                        const kg = Math.round(tan * 1000);
+                        return {
+                            typeIndex,
+                            section: "PHẦN I. TRẮC NGHIỆM",
+                            format: "mcq",
+                            prompt: `Số thích hợp điền vào chỗ chấm: <strong>${fmt(tan)} tấn = ... kg</strong> là:`,
+                            options: shuffle([`${kg} kg`, `${fmt(tan * 100)} kg`, `${fmt(tan * 10)} kg`, `${kg * 10} kg`]),
+                            answer: `${kg} kg`,
+                            explanation: `Vì 1 tấn = 1 000 kg nên ta lấy ${fmt(tan)} × 1 000 = <strong>${kg} kg</strong>.`
+                        };
+                    }
+                }
+
+                /* DẠNG 6: Hình học tròn (Chu vi hoặc Diện tích) */
+                case 5: {
+                    const isArea = Math.random() < 0.5;
+                    if (isArea) {
+                        const r = pickRandom([3, 4, 5, 6, 7, 8]);
+                        const area = r * r * 3.14;
+                        const perim = r * 2 * 3.14;
+                        return {
+                            typeIndex,
+                            section: "PHẦN I. TRẮC NGHIỆM",
+                            format: "mcq",
+                            prompt: `Diện tích hình tròn có bán kính <strong>${r} cm</strong> là:`,
+                            options: shuffle([
+                                `${fmt(area)} cm²`,
+                                `${fmt(perim)} cm²`,
+                                `${fmt(r * 3.14)} cm²`,
+                                `${fmt(area * 2)} cm²`
+                            ]),
+                            answer: `${fmt(area)} cm²`,
+                            explanation: `Công thức tính diện tích hình tròn: S = r × r × 3,14.<br>👉 Diện tích hình tròn là: ${r} × ${r} × 3,14 = <strong>${fmt(area)} cm²</strong>.`
+                        };
+                    } else {
+                        const d = pickRandom([4, 6, 8, 10, 12, 14]);
+                        const perim = d * 3.14;
+                        const r = d / 2;
+                        const area = r * r * 3.14;
+                        return {
+                            typeIndex,
+                            section: "PHẦN I. TRẮC NGHIỆM",
+                            format: "mcq",
+                            prompt: `Chu vi hình tròn có đường kính <strong>${d} cm</strong> là:`,
+                            options: shuffle([
+                                `${fmt(perim)} cm`,
+                                `${fmt(perim / 2)} cm`,
+                                `${fmt(perim * 2)} cm`,
+                                `${fmt(area)} cm`
+                            ]),
+                            answer: `${fmt(perim)} cm`,
+                            explanation: `Công thức tính chu vi hình tròn khi biết đường kính d: C = d × 3,14.<br>👉 Chu vi hình tròn là: ${d} × 3,14 = <strong>${fmt(perim)} cm</strong>.`
+                        };
+                    }
+                }
+
+                /* DẠNG 7: Toán lời văn 1 bước tính (Cắt dây còn lại hoặc chia đoạn/rót sữa) */
+                case 6: {
+                    if (Math.random() < 0.5) {
+                        const cuts = pickRandom([3, 4, 5]);
+                        const seg = pickRandom([1.5, 2.2, 2.4, 2.5, 3.2]);
+                        const rem = pickRandom([8.4, 10.5, 11.4, 12.6, 15.2]);
+                        const total = Number((cuts * seg + rem).toFixed(1));
+                        return {
+                            typeIndex,
+                            section: "PHẦN I. TRẮC NGHIỆM",
+                            format: "mcq",
+                            prompt: `Một cuộn dây dài <strong>${fmt(total)} m</strong>. Người ta cắt <strong>${cuts} đoạn</strong>, mỗi đoạn dài <strong>${fmt(seg)} m</strong>. Cuộn dây còn lại dài:`,
+                            options: shuffle([
+                                `${fmt(rem)} m`,
+                                `${fmt(cuts * seg)} m`,
+                                `${fmt(rem + 1)} m`,
+                                `${fmt(total - seg)} m`
+                            ]),
+                            answer: `${fmt(rem)} m`,
+                            explanation: `Độ dài ${cuts} đoạn dây đã cắt là: ${fmt(seg)} × ${cuts} = ${fmt(cuts * seg)} (m).<br>👉 Cuộn dây còn lại dài là: ${fmt(total)} − ${fmt(cuts * seg)} = <strong>${fmt(rem)} m</strong>.`
+                        };
+                    } else {
+                        const count = pickRandom([8, 12, 14, 15, 16]);
+                        const each = pickRandom([0.25, 0.3, 1.25, 1.5]);
+                        const total = Number((count * each).toFixed(2));
+                        return {
+                            typeIndex,
+                            section: "PHẦN I. TRẮC NGHIỆM",
+                            format: "mcq",
+                            prompt: `Một cuộn ruy băng dài <strong>${fmt(total)} m</strong> được cắt thành các đoạn bằng nhau, mỗi đoạn dài <strong>${fmt(each)} m</strong>. Cắt được tất cả:`,
+                            options: shuffle([
+                                `${count} đoạn`,
+                                `${count - 2} đoạn`,
+                                `${count + 2} đoạn`,
+                                `${count * 10} đoạn`
+                            ]),
+                            answer: `${count} đoạn`,
+                            explanation: `Số đoạn ruy băng cắt được là: ${fmt(total)} : ${fmt(each)} = <strong>${count} đoạn</strong>.`
+                        };
+                    }
+                }
+
+                /* DẠNG 8: Chu vi hình vuông hoặc Diện tích hình tam giác (có đổi đơn vị) */
+                case 7: {
+                    if (Math.random() < 0.5) {
+                        const side = pickRandom([1.5, 2.5, 3.2, 3.5, 4.5, 6.2]);
+                        const perim = side * 4;
+                        const area = side * side;
+                        return {
+                            typeIndex,
+                            section: "PHẦN I. TRẮC NGHIỆM",
+                            format: "mcq",
+                            prompt: `Chu vi hình vuông có độ dài cạnh <strong>${fmt(side)} m</strong> là:`,
+                            options: shuffle([
+                                `${fmt(perim)} m`,
+                                `${fmt(area)} m`,
+                                `${fmt(side * 2)} m`,
+                                `${fmt(perim + 2)} m`
+                            ]),
+                            answer: `${fmt(perim)} m`,
+                            explanation: `Chu vi hình vuông bằng độ dài một cạnh nhân với 4.<br>👉 Chu vi hình vuông là: ${fmt(side)} × 4 = <strong>${fmt(perim)} m</strong>.`
+                        };
+                    } else {
+                        const baseM = pickRandom([2.4, 3.2, 3.6, 4.2, 4.8]);
+                        const heightCm = pickRandom([150, 200, 250, 300]);
+                        const heightM = heightCm / 100;
+                        const area = (baseM * heightM) / 2;
+                        return {
+                            typeIndex,
+                            section: "PHẦN I. TRẮC NGHIỆM",
+                            format: "mcq",
+                            prompt: `Một hình tam giác có đáy <strong>${fmt(baseM)} m</strong> và chiều cao <strong>${heightCm} cm</strong>. Diện tích hình tam giác đó là:`,
+                            options: shuffle([
+                                `${fmt(area)} m²`,
+                                `${fmt(area * 2)} m²`,
+                                `${fmt(area * 10)} m²`,
+                                `${fmt(area * 100)} m²`
+                            ]),
+                            answer: `${fmt(area)} m²`,
+                            explanation: `Đổi đơn vị: ${heightCm} cm = ${fmt(heightM)} m.<br>👉 Diện tích hình tam giác là: (${fmt(baseM)} × ${fmt(heightM)}) : 2 = <strong>${fmt(area)} m²</strong>.`
+                        };
+                    }
+                }
+
+                /* DẠNG 9: Tự luận - Đặt tính rồi tính (4 phép tính số thập phân) */
+                case 8: {
+                    const a1 = Number((randInt(18, 95) + randInt(12, 89) / 100).toFixed(2));
+                    const b1 = Number((randInt(5, 45) + randInt(115, 895) / 1000).toFixed(3));
+                    const ans1 = Number((a1 + b1).toFixed(3));
+
+                    const a2 = Number((randInt(65, 140) + randInt(1, 9) / 10).toFixed(1));
+                    const b2 = Number((randInt(15, 55) + randInt(125, 875) / 1000).toFixed(3));
+                    const ans2 = Number((a2 - b2).toFixed(3));
+
+                    const a3 = pickRandom([3.75, 8.25, 5.06, 4.15, 6.25]);
+                    const b3 = pickRandom([2.4, 0.48, 1.25, 1.6, 3.2]);
+                    const ans3 = Number((a3 * b3).toFixed(4));
+
+                    const divisor = pickRandom([1.6, 2.4, 3.2, 4.2, 2.5]);
+                    const quotient = pickRandom([22.4, 23, 24.3, 18.5, 31.2]);
+                    const dividend = Number((divisor * quotient).toFixed(3));
+
+                    return {
+                        typeIndex,
+                        section: "PHẦN II. TỰ LUẬN - BÀI 1",
+                        format: "multi_input",
+                        prompt: `Đặt tính rồi tính (nhập kết quả cuối cùng của từng phép tính vào ô trống):`,
+                        fields: [
+                            { label: `a) ${fmt(a1)} + ${fmt(b1)} =`, answer: ans1, display: fmt(ans1) },
+                            { label: `b) ${fmt(a2)} − ${fmt(b2)} =`, answer: ans2, display: fmt(ans2) },
+                            { label: `c) ${fmt(a3)} × ${fmt(b3)} =`, answer: ans3, display: fmt(ans3) },
+                            { label: `d) ${fmt(dividend)} : ${fmt(divisor)} =`, answer: quotient, display: fmt(quotient) }
+                        ],
+                        explanation: `Kết quả đúng của 4 phép tính đặt tính:<br>
+                        • <strong>a)</strong> ${fmt(a1)} + ${fmt(b1)} = <strong>${fmt(ans1)}</strong> (Nhớ đặt các dấu phẩy thẳng cột)<br>
+                        • <strong>b)</strong> ${fmt(a2)} − ${fmt(b2)} = <strong>${fmt(ans2)}</strong> (Viết thêm chữ số 0 vào phần thập phân số bị trừ)<br>
+                        • <strong>c)</strong> ${fmt(a3)} × ${fmt(b3)} = <strong>${fmt(ans3)}</strong><br>
+                        • <strong>d)</strong> ${fmt(dividend)} : ${fmt(divisor)} = <strong>${fmt(quotient)}</strong>`
+                    };
+                }
+
+                /* DẠNG 10: Tự luận - Đổi 4 đơn vị đo hỗn hợp */
+                case 9: {
+                    const km2 = randInt(2, 6);
+                    const ha = randInt(3, 9);
+                    const ansA = km2 * 100 + ha;
+
+                    const ta = randInt(3, 9);
+                    const kg = randInt(4, 9);
+                    const ansB = Number((ta + kg / 100).toFixed(2));
+
+                    const m = randInt(2, 8);
+                    const cm = randInt(4, 9);
+                    const ansC = m * 100 + cm;
+
+                    const h = randInt(1, 3);
+                    const min = randInt(12, 48);
+                    const ansD = h * 60 + min;
+
+                    return {
+                        typeIndex,
+                        section: "PHẦN II. TỰ LUẬN - BÀI 2",
+                        format: "multi_input",
+                        prompt: `Viết số thích hợp vào chỗ chấm:`,
+                        fields: [
+                            { label: `a) ${km2} km² ${ha} ha =`, unit: "ha", answer: ansA, display: fmt(ansA) },
+                            { label: `b) ${ta} tạ ${kg} kg =`, unit: "tạ", answer: ansB, display: fmt(ansB) },
+                            { label: `c) ${m},0${cm} m =`, unit: "cm", answer: ansC, display: fmt(ansC) },
+                            { label: `d) ${h} giờ ${min} phút =`, unit: "phút", answer: ansD, display: fmt(ansD) }
+                        ],
+                        explanation: `Lời giải chi tiết:<br>
+                        • <strong>a)</strong> ${km2} km² ${ha} ha = ${km2 * 100} ha + ${ha} ha = <strong>${ansA} ha</strong><br>
+                        • <strong>b)</strong> ${ta} tạ ${kg} kg = ${ta} tạ + 0,0${kg} tạ = <strong>${fmt(ansB)} tạ</strong><br>
+                        • <strong>c)</strong> ${m},0${cm} m × 100 = <strong>${ansC} cm</strong><br>
+                        • <strong>d)</strong> ${h} giờ ${min} phút = ${h * 60} phút + ${min} phút = <strong>${ansD} phút</strong>`
+                    };
+                }
+
+                /* DẠNG 11: Tự luận - Toán lời văn nhiều bước tính */
+                case 10: {
+                    const scenario = randInt(0, 2);
+                    if (scenario === 0) {
+                        // Đóng túi hạt điều (Giống Đề I.5 Bài 3)
+                        const bagWeight = pickRandom([0.5, 0.6, 0.8]);
+                        const packedBags = pickRandom([65, 75, 80]);
+                        const remBags = pickRandom([25, 30, 33, 35]);
+                        const packedKg = Number((bagWeight * packedBags).toFixed(1));
+                        const remKg = Number((bagWeight * remBags).toFixed(1));
+                        const totalKg = Number((packedKg + remKg).toFixed(1));
+                        return {
+                            typeIndex,
+                            section: "PHẦN II. TỰ LUẬN - BÀI 3",
+                            format: "multi_input",
+                            prompt: `Một cơ sở có <strong>${fmt(totalKg)} kg</strong> hạt điều. Người ta đóng vào các túi nhỏ, mỗi túi <strong>${fmt(bagWeight)} kg</strong>. Sau khi đóng được <strong>${packedBags} túi</strong>, hỏi:<br>
+                            a) Còn lại bao nhiêu ki-lô-gam hạt điều?<br>
+                            b) Số hạt điều còn lại đóng được thêm bao nhiêu túi như vậy?`,
+                            fields: [
+                                { label: "a) Số hạt điều còn lại là:", unit: "kg", answer: remKg, display: fmt(remKg) },
+                                { label: "b) Số túi đóng được thêm là:", unit: "túi", answer: remBags, display: fmt(remBags) }
+                            ],
+                            explanation: `<strong>Bài giải:</strong><br>
+                            • Số ki-lô-gam hạt điều đã đóng vào ${packedBags} túi là: ${fmt(bagWeight)} × ${packedBags} = ${fmt(packedKg)} (kg).<br>
+                            • <strong>a)</strong> Số hạt điều còn lại là: ${fmt(totalKg)} − ${fmt(packedKg)} = <strong>${fmt(remKg)} (kg)</strong>.<br>
+                            • <strong>b)</strong> Số hạt điều còn lại đóng được thêm số túi là: ${fmt(remKg)} : ${fmt(bagWeight)} = <strong>${remBags} (túi)</strong>.`
+                        };
+                    } else if (scenario === 1) {
+                        // Hai vòi nước chảy ra (Giống Đề I.6 Bài 3)
+                        const v1 = pickRandom([12.5, 10.5, 14.2]);
+                        const t1 = pickRandom([16, 18, 20]);
+                        const v2 = pickRandom([9.6, 8.5, 11.4]);
+                        const t2 = pickRandom([20, 25]);
+                        const out1 = Number((v1 * t1).toFixed(1));
+                        const out2 = Number((v2 * t2).toFixed(1));
+                        const totalOut = Number((out1 + out2).toFixed(1));
+                        const tank = totalOut + pickRandom([250, 285, 320]);
+                        const rem = Number((tank - totalOut).toFixed(1));
+                        return {
+                            typeIndex,
+                            section: "PHẦN II. TỰ LUẬN - BÀI 3",
+                            format: "multi_input",
+                            prompt: `Một bể chứa nước có <strong>${fmt(tank)} lít</strong> nước. Vòi thứ nhất lấy ra <strong>${fmt(v1)} lít</strong> nước mỗi phút trong <strong>${t1} phút</strong>. Vòi thứ hai lấy ra <strong>${fmt(v2)} lít</strong> nước mỗi phút trong <strong>${t2} phút</strong>. Hỏi:<br>
+                            a) Hai vòi lấy ra tất cả bao nhiêu lít nước?<br>
+                            b) Trong bể còn lại bao nhiêu lít nước?`,
+                            fields: [
+                                { label: "a) Hai vòi lấy ra tất cả:", unit: "lít", answer: totalOut, display: fmt(totalOut) },
+                                { label: "b) Trong bể còn lại:", unit: "lít", answer: rem, display: fmt(rem) }
+                            ],
+                            explanation: `<strong>Bài giải:</strong><br>
+                            • Vòi thứ nhất lấy ra số lít nước là: ${fmt(v1)} × ${t1} = ${fmt(out1)} (lít).<br>
+                            • Vòi thứ hai lấy ra số lít nước là: ${fmt(v2)} × ${t2} = ${fmt(out2)} (lít).<br>
+                            • <strong>a)</strong> Hai vòi lấy ra tất cả: ${fmt(out1)} + ${fmt(out2)} = <strong>${fmt(totalOut)} (lít)</strong>.<br>
+                            • <strong>b)</strong> Trong bể còn lại: ${fmt(tank)} − ${fmt(totalOut)} = <strong>${fmt(rem)} (lít)</strong>.`
+                        };
+                    } else {
+                        // Quyên góp giấy vụn 3 tổ (Giống Đề I.7 Bài 3)
+                        const t1 = pickRandom([18.75, 16.5, 20.25]);
+                        const diff = pickRandom([3.25, 4.5, 3.75]);
+                        const t2 = Number((t1 + diff).toFixed(2));
+                        const t3 = Number((t2 * 0.8).toFixed(2));
+                        const avg = Number(((t1 + t2 + t3) / 3).toFixed(2));
+                        return {
+                            typeIndex,
+                            section: "PHẦN II. TỰ LUẬN - BÀI 3",
+                            format: "multi_input",
+                            prompt: `Trong một đợt quyên góp giấy vụn, tổ Một thu được <strong>${fmt(t1)} kg</strong> giấy, tổ Hai thu được nhiều hơn tổ Một <strong>${fmt(diff)} kg</strong>. Tổ Ba thu được số giấy bằng <strong>0,8 lần</strong> số giấy của tổ Hai. Hỏi trung bình mỗi tổ thu được bao nhiêu ki-lô-gam giấy vụn?`,
+                            fields: [
+                                { label: "Trung bình mỗi tổ thu được:", unit: "kg", answer: avg, display: fmt(avg) }
+                            ],
+                            explanation: `<strong>Bài giải:</strong><br>
+                            • Tổ Hai thu được số giấy là: ${fmt(t1)} + ${fmt(diff)} = ${fmt(t2)} (kg).<br>
+                            • Tổ Ba thu được số giấy là: ${fmt(t2)} × 0,8 = ${fmt(t3)} (kg).<br>
+                            • Trung bình mỗi tổ thu được số giấy là: (${fmt(t1)} + ${fmt(t2)} + ${fmt(t3)}) : 3 = <strong>${fmt(avg)} (kg)</strong>.`
+                        };
+                    }
+                }
+
+                /* DẠNG 12: Tự luận - Hình học cắt ghép có hình SVG trực quan */
+                case 11: {
+                    const shapeType = randInt(0, 2);
+                    if (shapeType === 0) {
+                        // Hình chữ nhật cắt góc tam giác vuông (Đề I.5 Bài 4)
+                        const L = pickRandom([16, 18, 20]);
+                        const W = pickRandom([10, 12]);
+                        const BE = pickRandom([4, 6]);
+                        const BF = pickRandom([4, 5]);
+                        const areaRect = L * W;
+                        const areaTri = (BE * BF) / 2;
+                        const areaRem = areaRect - areaTri;
+                        const svg = `
+                        <svg viewBox="0 0 320 200" class="w-full max-w-xs h-auto">
+                            <polygon points="40,35 210,35 270,95 270,165 40,165" fill="#cbd5e1" stroke="#1e293b" stroke-width="2.5"/>
+                            <polygon points="210,35 270,35 270,95" fill="#ffffff" stroke="#1e293b" stroke-width="2" stroke-dasharray="4"/>
+                            <polyline points="258,35 258,47 270,47" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+                            <text x="28" y="30" font-size="13" font-weight="bold">A</text>
+                            <text x="275" y="30" font-size="13" font-weight="bold">B</text>
+                            <text x="275" y="175" font-size="13" font-weight="bold">C</text>
+                            <text x="28" y="175" font-size="13" font-weight="bold">D</text>
+                            <text x="205" y="26" font-size="13" font-weight="bold">E</text>
+                            <text x="276" y="100" font-size="13" font-weight="bold">F</text>
+                            <text x="225" y="26" font-size="12" fill="#dc2626" font-weight="bold">${BE} cm</text>
+                            <text x="276" y="70" font-size="12" fill="#dc2626" font-weight="bold">${BF} cm</text>
+                            <text x="5" y="105" font-size="13" font-weight="bold">${W} cm</text>
+                            <text x="135" y="185" font-size="13" font-weight="bold">${L} cm</text>
+                            <text x="115" y="108" font-size="14" font-weight="bold" fill="#0f172a">Phần còn lại</text>
+                        </svg>`;
+                        return {
+                            typeIndex,
+                            section: "PHẦN II. TỰ LUẬN - BÀI 4",
+                            format: "multi_input",
+                            prompt: `Một tấm bìa hình chữ nhật ABCD dài <strong>${L} cm</strong>, rộng <strong>${W} cm</strong>. Người ta cắt bỏ tam giác vuông EBF ở góc B có <strong>BE = ${BE} cm</strong> và <strong>BF = ${BF} cm</strong> (như hình vẽ). Tính diện tích tấm bìa còn lại.`,
+                            visual: svg,
+                            fields: [
+                                { label: "Diện tích tấm bìa còn lại là:", unit: "cm²", answer: areaRem, display: fmt(areaRem) }
+                            ],
+                            explanation: `<strong>Bài giải:</strong><br>
+                            • Diện tích tấm bìa hình chữ nhật ABCD là: ${L} × ${W} = ${areaRect} (cm²).<br>
+                            • Diện tích hình tam giác vuông EBF bị cắt bỏ là: (${BE} × ${BF}) : 2 = ${areaTri} (cm²).<br>
+                            • Diện tích tấm bìa còn lại là: ${areaRect} − ${areaTri} = <strong>${areaRem} (cm²)</strong>.`
+                        };
+                    } else if (shapeType === 1) {
+                        // Hình chữ nhật ghép nửa hình tròn (Đề I.6 Bài 4)
+                        const r = pickRandom([3, 4, 5]);
+                        const W = r * 2;
+                        const L = pickRandom([10, 12, 14]);
+                        const areaRect = L * W;
+                        const areaSemi = Number(((r * r * 3.14) / 2).toFixed(2));
+                        const totalArea = Number((areaRect + areaSemi).toFixed(2));
+                        const svg = `
+                        <svg viewBox="0 0 320 180" class="w-full max-w-xs h-auto">
+                            <path d="M 60,30 L 210,30 A 60,60 0 0,1 210,150 L 60,150 Z" fill="#cbd5e1" stroke="#1e293b" stroke-width="2.5"/>
+                            <line x1="210" y1="30" x2="210" y2="150" stroke="#1e293b" stroke-width="1.5" stroke-dasharray="4"/>
+                            <line x1="210" y1="90" x2="270" y2="90" stroke="#dc2626" stroke-width="2"/>
+                            <circle cx="210" cy="90" r="3" fill="#1e293b"/>
+                            <text x="195" y="102" font-size="13" font-weight="bold">O</text>
+                            <text x="225" y="83" font-size="12" fill="#dc2626" font-weight="bold">${r} cm</text>
+                            <text x="18" y="95" font-size="13" font-weight="bold">${W} cm</text>
+                            <text x="120" y="170" font-size="13" font-weight="bold">${L} cm</text>
+                        </svg>`;
+                        return {
+                            typeIndex,
+                            section: "PHẦN II. TỰ LUẬN - BÀI 4",
+                            format: "multi_input",
+                            prompt: `Một tấm biển được ghép bởi hình chữ nhật có chiều dài <strong>${L} cm</strong>, chiều rộng <strong>${W} cm</strong> và một nửa hình tròn gắn vào chiều rộng (như hình). Bán kính nửa hình tròn là <strong>${r} cm</strong>. Tính diện tích tấm biển.`,
+                            visual: svg,
+                            fields: [
+                                { label: "Diện tích tấm biển là:", unit: "cm²", answer: totalArea, display: fmt(totalArea) }
+                            ],
+                            explanation: `<strong>Bài giải:</strong><br>
+                            • Diện tích phần hình chữ nhật là: ${L} × ${W} = ${areaRect} (cm²).<br>
+                            • Diện tích cả hình tròn bán kính ${r} cm là: ${r} × ${r} × 3,14 = ${fmt(r * r * 3.14)} (cm²).<br>
+                            • Diện tích nửa hình tròn là: ${fmt(r * r * 3.14)} : 2 = ${fmt(areaSemi)} (cm²).<br>
+                            • Diện tích tấm biển là: ${areaRect} + ${fmt(areaSemi)} = <strong>${fmt(totalArea)} (cm²)</strong>.`
+                        };
+                    } else {
+                        // Hình tròn tô màu 1/4, tính phần không tô màu (Đề I.7 Bài 4)
+                        const r = pickRandom([4, 6, 8]);
+                        const areaFull = Number((r * r * 3.14).toFixed(2));
+                        const areaUnshaded = Number((areaFull * 0.75).toFixed(2));
+                        const svg = `
+                        <svg viewBox="0 0 240 200" class="w-full max-w-xs h-auto">
+                            <circle cx="120" cy="95" r="70" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/>
+                            <path d="M 120,95 L 190,95 A 70,70 0 0,1 120,165 Z" fill="#94a3b8" stroke="#1e293b" stroke-width="2"/>
+                            <line x1="120" y1="25" x2="120" y2="165" stroke="#1e293b" stroke-width="2"/>
+                            <line x1="50" y1="95" x2="190" y2="95" stroke="#1e293b" stroke-width="2"/>
+                            <text x="105" y="88" font-size="13" font-weight="bold">O</text>
+                            <text x="138" y="112" font-size="12" fill="#dc2626" font-weight="bold">${r} cm</text>
+                            <text x="72" y="188" font-size="12" font-weight="bold" fill="#475569">1/4 diện tích tô màu</text>
+                        </svg>`;
+                        return {
+                            typeIndex,
+                            section: "PHẦN II. TỰ LUẬN - BÀI 4",
+                            format: "multi_input",
+                            prompt: `Một tấm bìa hình tròn tâm O có bán kính <strong>${r} cm</strong>. Người ta tô màu đúng một phần tư hình tròn như hình vẽ. Tính diện tích phần hình tròn <strong>không tô màu</strong>.`,
+                            visual: svg,
+                            fields: [
+                                { label: "Diện tích phần không tô màu là:", unit: "cm²", answer: areaUnshaded, display: fmt(areaUnshaded) }
+                            ],
+                            explanation: `<strong>Bài giải:</strong><br>
+                            • Diện tích cả tấm bìa hình tròn là: ${r} × ${r} × 3,14 = ${fmt(areaFull)} (cm²).<br>
+                            • Diện tích phần tô màu (1/4 hình tròn) là: ${fmt(areaFull)} : 4 = ${fmt(areaFull / 4)} (cm²).<br>
+                            • Diện tích phần hình tròn không tô màu là: ${fmt(areaFull)} − ${fmt(areaFull / 4)} = <strong>${fmt(areaUnshaded)} (cm²)</strong>.`
+                        };
+                    }
+                }
+
+                /* DẠNG 13: Tự luận - Tìm chữ số hoặc Tìm x nâng cao */
+                case 12: {
+                    const sub = randInt(0, 2);
+                    if (sub === 0) {
+                        // 2,a4 + 1,36 = 4,00 (Đề I.5 Bài 5)
+                        const aDigit = randInt(2, 8);
+                        const x1 = randInt(1, 5);
+                        const dec2 = randInt(15, 65);
+                        const n1 = Number(`${x1}.${aDigit}4`);
+                        const n2 = Number(`1.${dec2}`);
+                        const sum = Number((n1 + n2).toFixed(2));
+                        return {
+                            typeIndex,
+                            section: "PHẦN II. TỰ LUẬN - BÀI 5",
+                            format: "multi_input",
+                            prompt: `Tìm chữ số <strong>a</strong> trong phép tính sau:<br>
+                            <div class="text-2xl font-black text-indigo-700 my-2">${x1},<u>a</u>4 + 1,${dec2} = ${fmt(sum)}</div>`,
+                            fields: [
+                                { label: "Chữ số a là:", answer: aDigit, display: `${aDigit}` }
+                            ],
+                            explanation: `Ta có: ${x1},a4 = ${fmt(sum)} − 1,${dec2} = ${fmt(n1)}.<br>
+                            👉 Đối chiếu từng hàng, ta tìm được chữ số <strong>a = ${aDigit}</strong>.`
+                        };
+                    } else if (sub === 1) {
+                        // 2,5 * x + 7,5 * x = 60 (Đề I.6 Bài 5)
+                        const pairs = [[2.5, 7.5], [3.6, 6.4], [1.8, 8.2], [4.5, 5.5]];
+                        const [m1, m2] = pickRandom(pairs);
+                        const xVal = randInt(4, 15);
+                        const total = 10 * xVal;
+                        return {
+                            typeIndex,
+                            section: "PHẦN II. TỰ LUẬN - BÀI 5",
+                            format: "multi_input",
+                            prompt: `Tìm số thích hợp điền vào ô trống (hai ô trống điền cùng một số):<br>
+                            <div class="text-xl sm:text-2xl font-black text-indigo-700 my-2">${fmt(m1)} × [ ? ] + ${fmt(m2)} × [ ? ] = ${total}</div>`,
+                            fields: [
+                                { label: "Số cần điền vào ô trống là:", answer: xVal, display: `${xVal}` }
+                            ],
+                            explanation: `Áp dụng tính chất nhân một số với một tổng:<br>
+                            (${fmt(m1)} + ${fmt(m2)}) × [ ? ] = ${total}<br>
+                            10 × [ ? ] = ${total}<br>
+                            👉 [ ? ] = ${total} : 10 = <strong>${xVal}</strong>.`
+                        };
+                    } else {
+                        // 5,328 < 5,3x8 < 5,348 (Đề I.7 Bài 5)
+                        const whole = randInt(4, 9);
+                        const tenth = randInt(2, 7);
+                        const low = randInt(2, 5);
+                        const targetX = low + 1;
+                        const high = low + 2;
+                        return {
+                            typeIndex,
+                            section: "PHẦN II. TỰ LUẬN - BÀI 5",
+                            format: "multi_input",
+                            prompt: `Tìm chữ số <strong>x</strong> thích hợp sao cho:<br>
+                            <div class="text-xl sm:text-2xl font-black text-indigo-700 my-2">${whole},${tenth}${low}8 < ${whole},${tenth}<u>x</u>8 < ${whole},${tenth}${high}8</div>`,
+                            fields: [
+                                { label: "Chữ số x là:", answer: targetX, display: `${targetX}` }
+                            ],
+                            explanation: `So sánh chữ số hàng phần trăm của các số thập phân:<br>
+                            Ta có ${low} < x < ${high}.<br>
+                            👉 Vậy chữ số tự nhiên thích hợp duy nhất là <strong>x = ${targetX}</strong>.`
+                        };
+                    }
+                }
+            }
+        }
+
+        function generateFullExam(examId) {
+            const questions = [];
+            for (let i = 0; i < 13; i++) {
+                questions.push(generateQuestionByType(i));
+            }
+            return questions;
+        }
+
+        /* =========================================================================
+           4. TRẠNG THÁI GAME & CƠ CHẾ PHẠT RÈN LUYỆN 5 CÂU KHI SAI
+           ========================================================================= */
+        const state = {
+            currentExamId: 1,
+            examsCache: {}, // Lưu 10 bộ đề
+            currentQIndex: 0, // 0..12
+            isRemedialMode: false,
+            remedialTypeIndex: null,
+            remedialStreak: 0, // 0..5
+            currentQuestion: null,
+            selectedOption: null,
+            answered: false,
+
+            // Chế độ Thi Thật 35 phút
+            isRealExamMode: false,
+            realExamAnswers: {}, // { qIndex: { mcq: '...', fields: ['...'] } }
+            realExamSecondsLeft: 35 * 60,
+            realExamTimerId: null,
+            realExamSubmitted: false,
+
+            // Thống kê thưởng phạt
+            hearts: 5,
+            stars: 0,
+            carrots: 0,
+            completedExams: new Set(),
+            firstTryCorrectCount: 0
+        };
+// ... existing code ... -->
+        /* =========================================================================
+           6. HIỂN THỊ GIAO DIỆN CÂU HỎI & XỬ LÝ NỘP BÀI
+           ========================================================================= */
+        function toggleRealExamMode() {
+            if (state.isRealExamMode) {
+                stopRealExamTimer();
+                state.isRealExamMode = false;
+                loadExam(state.currentExamId);
+            } else {
+                startRealExam(state.currentExamId);
+            }
+        }
+
+        function startRealExam(examId) {
+            stopRealExamTimer();
+            state.currentExamId = examId;
+            state.isRealExamMode = true;
+            state.isRemedialMode = false;
+            state.realExamSubmitted = false;
+            state.realExamAnswers = {};
+            state.realExamSecondsLeft = 35 * 60;
+            state.currentQIndex = 0;
+
+            // Sinh mới đề thi thật đủ 13 dạng
+            state.examsCache[examId] = generateFullExam(examId);
+
+            document.getElementById('current-exam-label').textContent = `Đề số ${examId}`;
+            document.getElementById('real-exam-btn-text').textContent = "Thoát thi thật";
+            document.getElementById('btn-toggle-real-exam').className = "btn-3d bg-slate-700 hover:bg-slate-800 text-white font-extrabold px-3 py-1.5 rounded-xl text-sm sm:text-base flex items-center gap-1.5";
+            document.getElementById('real-timer-badge').classList.remove('hidden');
+            document.getElementById('real-timer-badge').classList.add('flex');
+            document.getElementById('badge-hearts').classList.add('hidden');
+            document.getElementById('real-exam-nav').classList.remove('hidden');
+            document.getElementById('real-exam-review').classList.add('hidden');
+
+            document.getElementById('summary-card').classList.add('hidden');
+            document.getElementById('question-card').classList.remove('hidden');
+            document.getElementById('progress-container').classList.remove('hidden');
+
+            updateRealTimerDisplay();
+            state.realExamTimerId = setInterval(() => {
+                state.realExamSecondsLeft--;
+                updateRealTimerDisplay();
+                if (state.realExamSecondsLeft <= 0) {
+                    finishRealExam(true);
+                }
+            }, 1000);
+
+            renderCurrentQuestion();
+            setTurtleMood('patrol', "⏱️ Bắt đầu tính giờ <strong>35 phút THI THẬT</strong>! Thầy Rùa im lặng giám sát, hết giờ thầy mới chấm điểm nhé!");
+        }
+
+        function stopRealExamTimer() {
+            if (state.realExamTimerId) {
+                clearInterval(state.realExamTimerId);
+                state.realExamTimerId = null;
+            }
+        }
+
+        function updateRealTimerDisplay() {
+            const m = Math.floor(Math.max(0, state.realExamSecondsLeft) / 60);
+            const s = Math.max(0, state.realExamSecondsLeft) % 60;
+            const display = document.getElementById('real-timer-display');
+            const badge = document.getElementById('real-timer-badge');
+            display.textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+            if (state.realExamSecondsLeft <= 300) {
+                badge.classList.remove('text-amber-300', 'border-amber-400');
+                badge.classList.add('text-rose-400', 'border-rose-500', 'animate-pulse');
+            } else {
+                badge.classList.add('text-amber-300', 'border-amber-400');
+                badge.classList.remove('text-rose-400', 'border-rose-500', 'animate-pulse');
+            }
+        }
+
+        function saveCurrentRealAnswer() {
+            if (!state.isRealExamMode || !state.currentQuestion) return;
+            const q = state.currentQuestion;
+            if (q.format === 'mcq') {
+                if (state.selectedOption) {
+                    state.realExamAnswers[state.currentQIndex] = { mcq: state.selectedOption };
+                }
+            } else {
+                const vals = q.fields.map((_, idx) => {
+                    const el = document.getElementById(`field-input-${idx}`);
+                    return el ? el.value : '';
+                });
+                if (vals.some(v => v.trim() !== '')) {
+                    state.realExamAnswers[state.currentQIndex] = { fields: vals };
+                } else {
+                    delete state.realExamAnswers[state.currentQIndex];
+                }
+            }
+        }
+
+        function renderRealExamNavButtons() {
+            const container = document.getElementById('real-exam-q-buttons');
+            container.innerHTML = '';
+            for (let i = 0; i < 13; i++) {
+                const hasAns = !!state.realExamAnswers[i];
+                const isCurr = state.currentQIndex === i;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.textContent = i + 1;
+                btn.className = `w-8 h-8 sm:w-9 sm:h-9 rounded-xl font-black text-xs sm:text-sm border-2 transition-all ${
+                    isCurr ? 'bg-amber-400 border-amber-600 text-amber-950 scale-110 shadow' :
+                    hasAns ? 'bg-emerald-500 border-emerald-600 text-white' :
+                    'bg-slate-100 border-slate-300 text-slate-600 hover:bg-slate-200'
+                }`;
+                btn.onclick = () => {
+                    saveCurrentRealAnswer();
+                    state.currentQIndex = i;
+                    renderCurrentQuestion();
+                };
+                container.appendChild(btn);
+            }
+        }
+
+        function navigateRealQuestion(delta) {
+            saveCurrentRealAnswer();
+            const nextIdx = state.currentQIndex + delta;
+            if (nextIdx >= 0 && nextIdx < 13) {
+                state.currentQIndex = nextIdx;
+                renderCurrentQuestion();
+            }
+        }
+
+        function finishRealExam(isTimeOut) {
+            saveCurrentRealAnswer();
+            stopRealExamTimer();
+            state.realExamSubmitted = true;
+
+            const questions = state.examsCache[state.currentExamId];
+            // Thang điểm chuẩn như đề giấy: 8 câu trắc nghiệm * 0.5đ = 4đ; Bài 1 (2đ), Bài 2 (1đ), Bài 3 (1.5đ), Bài 4 (1đ), Bài 5 (0.5đ) = 6đ
+            const weights = [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 2.0, 1.0, 1.5, 1.0, 0.5];
+            let earnedPoints = 0;
+            let correctCount = 0;
+            const reviewList = document.getElementById('real-exam-review-list');
+            reviewList.innerHTML = '';
+
+            questions.forEach((q, idx) => {
+                const saved = state.realExamAnswers[idx];
+                let qScore = 0;
+                let userDisplay = "<span class='text-rose-600 italic'>Bỏ trống</span>";
+                let correctDisplay = "";
+
+                if (q.format === 'mcq') {
+                    correctDisplay = `<strong>${q.answer}</strong>`;
+                    if (saved && saved.mcq) {
+                        userDisplay = `<strong>${saved.mcq}</strong>`;
+                        if (saved.mcq === q.answer) {
+                            qScore = weights[idx];
+                            correctCount++;
+                        }
+                    }
+                } else {
+                    correctDisplay = q.fields.map(f => `${f.label} <strong>${f.display} ${f.unit || ''}</strong>`).join(' | ');
+                    if (saved && saved.fields) {
+                        let subCorrect = 0;
+                        userDisplay = q.fields.map((f, fIdx) => {
+                            const raw = saved.fields[fIdx] || '';
+                            const ok = isClose(parseVNNumber(raw), f.answer);
+                            if (ok) subCorrect++;
+                            return `${f.label} <strong class="${ok ? 'text-emerald-700' : 'text-rose-600'}">${raw || 'trống'} ${f.unit || ''}</strong>`;
+                        }).join(' | ');
+                        qScore = Number(((subCorrect / q.fields.length) * weights[idx]).toFixed(2));
+                        if (subCorrect === q.fields.length) correctCount++;
+                    }
+                }
+
+                earnedPoints = Number((earnedPoints + qScore).toFixed(2));
+                const isFull = qScore === weights[idx];
+
+                const card = document.createElement('div');
+                card.className = `p-4 rounded-2xl border-2 ${isFull ? 'bg-emerald-50/70 border-emerald-300' : 'bg-rose-50/70 border-rose-300'}`;
+                card.innerHTML = `
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                        <span class="font-black text-sm sm:text-base text-slate-800">Câu ${idx + 1} (${TOPIC_NAMES[q.typeIndex]})</span>
+                        <span class="px-2.5 py-0.5 rounded-lg text-xs font-black ${isFull ? 'bg-emerald-500 text-white' : 'bg-rose-500 text-white'}">
+                            ${isFull ? '✅' : '❌'} ${fmt(qScore)} / ${fmt(weights[idx])} điểm
+                        </span>
+                    </div>
+                    <div class="text-sm text-slate-700 mb-2">${q.prompt}</div>
+                    <div class="text-xs sm:text-sm bg-white p-2.5 rounded-xl border border-slate-200 space-y-1">
+                        <div>✍️ <strong>Bài làm của em:</strong> ${userDisplay}</div>
+                        <div>🎯 <strong>Đáp án chuẩn:</strong> ${correctDisplay}</div>
+                        <div class="pt-1 border-t border-slate-100 text-slate-600">${q.explanation}</div>
+                    </div>
+                `;
+                reviewList.appendChild(card);
+            });
+
+            playSoundFanfare();
+            spawnConfetti(45);
+            state.completedExams.add(state.currentExamId);
+            const bonusStars = Math.round(earnedPoints * 2);
+            const bonusCarrots = correctCount;
+            state.stars += bonusStars;
+            state.carrots += bonusCarrots;
+            updateStatsUI();
+
+            document.getElementById('question-card').classList.add('hidden');
+            document.getElementById('progress-container').classList.add('hidden');
+            document.getElementById('summary-card').classList.remove('hidden');
+            document.getElementById('real-exam-review').classList.remove('hidden');
+
+            document.getElementById('summary-subtitle').textContent = isTimeOut
+                ? "⏰ Đã hết 35 phút làm bài! Thầy Rùa đã tự động thu bài và chấm điểm chi tiết bên dưới:"
+                : `⏱️ Em đã hoàn thành bài thi thật (còn dư ${Math.floor(state.realExamSecondsLeft / 60)} phút ${state.realExamSecondsLeft % 60} giây)!`;
+            document.getElementById('sum-score').textContent = `${fmt(earnedPoints)} / 10 điểm`;
+            document.getElementById('sum-stars').textContent = `+${bonusStars} ⭐`;
+            document.getElementById('sum-carrots').textContent = `+${bonusCarrots} 🥕`;
+            document.getElementById('sum-badge').textContent = earnedPoints >= 8 ? "Giỏi Xuất Sắc" : earnedPoints >= 5 ? "Đạt Yêu Cầu" : "Cần Luyện Thêm";
+            setTurtleMood('happy', `Thầy Rùa đã chấm xong bài thi thật 35 phút: Em đạt <strong>${fmt(earnedPoints)}/10 điểm</strong>! Xem chi tiết từng câu bên dưới nhé!`);
+        }
+
+        function loadExam(examId) {
+            stopRealExamTimer();
+            state.isRealExamMode = false;
+            state.currentExamId = examId;
+            if (!state.examsCache[examId]) {
+                state.examsCache[examId] = generateFullExam(examId);
+            }
+            state.currentQIndex = 0;
+            state.isRemedialMode = false;
+            state.remedialStreak = 0;
+            state.firstTryCorrectCount = 0;
+            if (state.hearts <= 0) state.hearts = 5;
+
+            document.getElementById('current-exam-label').textContent = `Đề số ${examId}`;
+            document.getElementById('real-exam-btn-text').textContent = "Thi thật 35p";
+            document.getElementById('btn-toggle-real-exam').className = "btn-3d bg-rose-500 hover:bg-rose-600 text-white font-extrabold px-3 py-1.5 rounded-xl text-sm sm:text-base flex items-center gap-1.5";
+            document.getElementById('real-timer-badge').classList.add('hidden');
+            document.getElementById('real-timer-badge').classList.remove('flex');
+            document.getElementById('badge-hearts').classList.remove('hidden');
+            document.getElementById('real-exam-nav').classList.add('hidden');
+            document.getElementById('real-exam-review').classList.add('hidden');
+
+            document.getElementById('summary-card').classList.add('hidden');
+            document.getElementById('question-card').classList.remove('hidden');
+            document.getElementById('progress-container').classList.remove('hidden');
+
+            renderCurrentQuestion();
+            updateStatsUI();
+        }
+
+        function restartCurrentExam() {
+            state.examsCache[state.currentExamId] = generateFullExam(state.currentExamId);
+            if (state.isRealExamMode) {
+                startRealExam(state.currentExamId);
+            } else {
+                loadExam(state.currentExamId);
+            }
+        }
+
+        function renderCurrentQuestion() {
+            state.answered = false;
+            state.selectedOption = null;
+
+            const q = state.isRemedialMode
+                ? generateQuestionByType(state.remedialTypeIndex)
+                : state.examsCache[state.currentExamId][state.currentQIndex];
+
+            state.currentQuestion = q;
+
+            // Cập nhật thanh trạng thái
+            const modeBadge = document.getElementById('mode-badge');
+            const qCounter = document.getElementById('question-counter');
+            const topicTag = document.getElementById('topic-tag');
+            const progressBar = document.getElementById('progress-bar');
+            const remedialBanner = document.getElementById('remedial-banner');
+
+            topicTag.textContent = TOPIC_NAMES[q.typeIndex];
+
+            if (state.isRealExamMode) {
+                const answeredCount = Object.keys(state.realExamAnswers).length;
+                modeBadge.textContent = `⏱️ THI THẬT 35 PHÚT - ĐỀ ${state.currentExamId}`;
+                modeBadge.className = "bg-rose-600 text-white text-xs sm:text-sm font-extrabold px-3 py-1 rounded-full uppercase tracking-wide";
+                qCounter.textContent = `Câu ${state.currentQIndex + 1} / 13 (Đã làm ${answeredCount}/13)`;
+                progressBar.style.width = `${(answeredCount / 13) * 100}%`;
+                progressBar.className = "bg-gradient-to-r from-amber-400 to-rose-500 h-full rounded-full transition-all duration-300";
+                remedialBanner.classList.add('hidden');
+                renderRealExamNavButtons();
+            } else if (state.isRemedialMode) {
+                modeBadge.textContent = "🔥 RÈN LUYỆN CHUYÊN SÂU";
+                modeBadge.className = "bg-rose-500 text-white text-xs sm:text-sm font-extrabold px-3 py-1 rounded-full uppercase tracking-wide";
+                qCounter.textContent = `Chuỗi đúng: ${state.remedialStreak} / 5 câu`;
+                progressBar.style.width = `${(state.remedialStreak / 5) * 100}%`;
+                progressBar.className = "bg-gradient-to-r from-rose-500 to-orange-500 h-full rounded-full transition-all duration-500";
+                remedialBanner.classList.remove('hidden');
+                updateRemedialDots();
+                setTurtleMood('patrol', `Đang chịu phạt rèn luyện! Em cần đúng liên tiếp <strong>${5 - state.remedialStreak} câu nữa</strong> ở dạng này!`);
+            } else {
+                modeBadge.textContent = `📝 Đề Số ${state.currentExamId}`;
+                modeBadge.className = "bg-sky-500 text-white text-xs sm:text-sm font-extrabold px-3 py-1 rounded-full uppercase tracking-wide";
+                qCounter.textContent = `Câu ${state.currentQIndex + 1} / 13`;
+                progressBar.style.width = `${((state.currentQIndex + 1) / 13) * 100}%`;
+                progressBar.className = "bg-gradient-to-r from-emerald-400 to-teal-500 h-full rounded-full transition-all duration-500";
+                remedialBanner.classList.add('hidden');
+                setTurtleMood('patrol', `Thầy Rùa đang giám sát Câu ${state.currentQIndex + 1}. Bình tĩnh tính toán cẩn thận nhé!`);
+            }
+
+            // Hiển thị nội dung câu hỏi
+            document.getElementById('question-section-label').textContent = q.section;
+            document.getElementById('question-prompt').innerHTML = q.prompt;
+
+            const visualBox = document.getElementById('question-visual');
+            if (q.visual) {
+                visualBox.innerHTML = q.visual;
+                visualBox.classList.remove('hidden');
+            } else {
+                visualBox.innerHTML = '';
+                visualBox.classList.add('hidden');
+            }
+
+            // Render vùng đáp án
+            const answerArea = document.getElementById('answer-area');
+            answerArea.innerHTML = '';
+            const savedReal = state.isRealExamMode ? state.realExamAnswers[state.currentQIndex] : null;
+
+            if (q.format === 'mcq') {
+                const letters = ['A', 'B', 'C', 'D'];
+                const grid = document.createElement('div');
+                grid.className = 'grid grid-cols-1 sm:grid-cols-2 gap-3';
+                q.options.forEach((opt, idx) => {
+                    const isSelectedSaved = savedReal && savedReal.mcq === opt;
+                    if (isSelectedSaved) state.selectedOption = opt;
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = `option-btn btn-3d text-left rounded-2xl p-3.5 sm:p-4 font-extrabold text-base sm:text-lg flex items-center gap-3 transition-all ${
+                        isSelectedSaved
+                            ? 'border-sky-500 bg-sky-100 ring-4 ring-sky-200 border-3'
+                            : 'bg-slate-50 hover:bg-sky-50 border-3 border-slate-300'
+                    }`;
+                    btn.dataset.val = opt;
+                    btn.innerHTML = `
+                        <span class="w-9 h-9 rounded-xl bg-sky-500 text-white flex items-center justify-center font-black flex-shrink-0">${letters[idx]}</span>
+                        <span class="text-slate-800">${opt}</span>
+                    `;
+                    btn.onclick = () => selectMCQOption(btn, opt);
+                    grid.appendChild(btn);
+                });
+                answerArea.appendChild(grid);
+            } else {
+                // Tự luận điền số
+                const wrapper = document.createElement('div');
+                wrapper.className = 'grid grid-cols-1 sm:grid-cols-2 gap-3.5 bg-amber-50/70 p-4 rounded-2xl border-2 border-amber-200';
+                q.fields.forEach((f, idx) => {
+                    const savedVal = (savedReal && savedReal.fields && savedReal.fields[idx]) ? savedReal.fields[idx] : '';
+                    const row = document.createElement('div');
+                    row.className = 'flex flex-col gap-1.5 bg-white p-3 rounded-xl border border-amber-200 shadow-sm';
+                    row.innerHTML = `
+                        <label class="font-extrabold text-slate-700 text-sm sm:text-base">${f.label}</label>
+                        <div class="flex items-center gap-2">
+                            <input type="text" inputmode="decimal" id="field-input-${idx}" value="${savedVal}" placeholder="Nhập kết quả..." 
+                                class="w-full border-2 border-slate-300 focus:border-emerald-500 focus:outline-none rounded-xl px-3 py-2 font-black text-lg text-indigo-700 bg-slate-50"
+                                oninput="if(state.isRealExamMode){ saveCurrentRealAnswer(); renderRealExamNavButtons(); }"
+                                onkeydown="if(event.key==='Enter'){ state.isRealExamMode ? navigateRealQuestion(1) : submitAnswer(); }">
+                            ${f.unit ? `<span class="font-black text-slate-600 text-base whitespace-nowrap">${f.unit}</span>` : ''}
+                        </div>
+                    `;
+                    wrapper.appendChild(row);
+                });
+                answerArea.appendChild(wrapper);
+                setTimeout(() => {
+                    const firstInput = document.getElementById('field-input-0');
+                    if (firstInput) firstInput.focus();
+                }, 100);
+            }
+
+            // Điều chỉnh nút hành động theo chế độ Thi Thật hay Luyện Tập
+            document.getElementById('submit-container').classList.remove('hidden');
+            document.getElementById('feedback-box').classList.add('hidden');
+            const btnSubmit = document.getElementById('btn-submit');
+            const btnRealPrev = document.getElementById('btn-real-prev');
+            const btnRealNext = document.getElementById('btn-real-next');
+
+            if (state.isRealExamMode) {
+                btnSubmit.classList.add('hidden');
+                btnRealPrev.classList.remove('hidden');
+                btnRealPrev.disabled = (state.currentQIndex === 0);
+                btnRealPrev.classList.toggle('opacity-40', state.currentQIndex === 0);
+                btnRealNext.classList.remove('hidden');
+                if (state.currentQIndex === 12) {
+                    btnRealNext.textContent = "🏁 Nộp Toàn Bộ Bài Thi";
+                    btnRealNext.className = "btn-3d bg-rose-600 hover:bg-rose-700 text-white font-black text-sm sm:text-base px-5 py-3 rounded-2xl";
+                    btnRealNext.onclick = () => finishRealExam(false);
+                } else {
+                    btnRealNext.textContent = "Lưu & Câu sau ➡️";
+                    btnRealNext.className = "btn-3d bg-sky-500 hover:bg-sky-600 text-white font-black text-sm sm:text-base px-5 py-3 rounded-2xl";
+                    btnRealNext.onclick = () => navigateRealQuestion(1);
+                }
+            } else {
+                btnSubmit.classList.remove('hidden');
+                btnRealPrev.classList.add('hidden');
+                btnRealNext.classList.add('hidden');
+            }
+        }
+
+        function selectMCQOption(btnEl, val) {
+            if (state.answered) return;
+            playTone(440, 'sine', 0.06, 0.1);
+            state.selectedOption = val;
+            document.querySelectorAll('.option-btn').forEach(b => {
+                b.classList.remove('border-sky-500', 'bg-sky-100', 'ring-4', 'ring-sky-200');
+                b.classList.add('border-slate-300', 'bg-slate-50');
+            });
+            btnEl.classList.remove('border-slate-300', 'bg-slate-50');
+            btnEl.classList.add('border-sky-500', 'bg-sky-100', 'ring-4', 'ring-sky-200');
+            if (state.isRealExamMode) {
+                saveCurrentRealAnswer();
+                renderRealExamNavButtons();
+            }
+        }
+
+        function showToastAlert(msg) {
+            setTurtleMood('angry', `⚠️ ${msg}`);
+            playTone(250, 'sawtooth', 0.15, 0.15);
+        }
+
+        function submitAnswer() {
+            if (state.answered) return;
+            const q = state.currentQuestion;
+            let isCorrect = false;
+
+            if (q.format === 'mcq') {
+                if (!state.selectedOption) {
+                    showToastAlert("Em chưa chọn đáp án A, B, C hoặc D nào cả!");
+                    return;
+                }
+                isCorrect = (state.selectedOption === q.answer);
+
+                // Tô màu đáp án đúng/sai
+                document.querySelectorAll('.option-btn').forEach(btn => {
+                    btn.disabled = true;
+                    const v = btn.dataset.val;
+                    if (v === q.answer) {
+                        btn.className = 'option-btn text-left bg-emerald-100 border-4 border-emerald-500 rounded-2xl p-3.5 sm:p-4 font-extrabold text-base sm:text-lg flex items-center gap-3';
+                    } else if (v === state.selectedOption && !isCorrect) {
+                        btn.className = 'option-btn text-left bg-rose-100 border-4 border-rose-500 rounded-2xl p-3.5 sm:p-4 font-extrabold text-base sm:text-lg flex items-center gap-3';
+                    }
+                });
+            } else {
+                // Kiểm tra các ô tự luận
+                let allFilled = true;
+                let allMatch = true;
+                q.fields.forEach((f, idx) => {
+                    const inp = document.getElementById(`field-input-${idx}`);
+                    if (!inp.value.trim()) allFilled = false;
+                });
+                if (!allFilled) {
+                    showToastAlert("Em hãy điền đầy đủ tất cả các ô trống trước khi nộp bài nhé!");
+                    return;
+                }
+                q.fields.forEach((f, idx) => {
+                    const inp = document.getElementById(`field-input-${idx}`);
+                    inp.disabled = true;
+                    const userVal = parseVNNumber(inp.value);
+                    if (isClose(userVal, f.answer)) {
+                        inp.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-800');
+                    } else {
+                        allMatch = false;
+                        inp.classList.add('border-rose-500', 'bg-rose-50', 'text-rose-700');
+                    }
+                });
+                isCorrect = allMatch;
+            }
+
+            state.answered = true;
+            document.getElementById('submit-container').classList.add('hidden');
+
+            const fbBox = document.getElementById('feedback-box');
+            const fbIcon = document.getElementById('feedback-icon');
+            const fbTitle = document.getElementById('feedback-title');
+            const fbReward = document.getElementById('feedback-reward');
+            const fbExp = document.getElementById('feedback-explanation');
+            const nextBtnText = document.getElementById('btn-next-text');
+
+            fbBox.classList.remove('hidden');
+            fbExp.innerHTML = q.explanation;
+
+            if (isCorrect) {
+                playSoundCorrect();
+                spawnConfetti(18);
+                state.stars += 2;
+                state.carrots += 1;
+
+                fbBox.className = "mt-6 rounded-2xl p-4 sm:p-5 border-4 border-emerald-400 bg-emerald-50/90 transition-all";
+                fbIcon.textContent = "🎉";
+                fbTitle.textContent = "XUẤT SẮC! CÂU TRẢ LỜI CHÍNH XÁC!";
+                fbTitle.className = "text-lg sm:text-xl font-black text-emerald-700 mb-1";
+                fbReward.textContent = "🎁 Phần thưởng: +2 Sao Vàng ⭐ và +1 Cà Rốt 🥕 cho Rùa Con!";
+                fbReward.className = "text-sm font-extrabold text-amber-700 mb-3";
+
+                if (state.isRemedialMode) {
+                    state.remedialStreak++;
+                    updateRemedialDots();
+                    if (state.remedialStreak >= 5) {
+                        setTurtleMood('happy', "Hoan hô! Em đã vượt qua 5/5 câu rèn luyện xuất sắc! Giờ ta quay lại đề thi chính thức nhé!");
+                        nextBtnText.textContent = "Hoàn tất rèn luyện & Qua dạng mới";
+                    } else {
+                        setTurtleMood('happy', `Giỏi lắm! Đúng ${state.remedialStreak}/5 câu rèn luyện rồi, cố lên còn ${5 - state.remedialStreak} câu nữa!`);
+                        nextBtnText.textContent = `Làm câu rèn luyện tiếp theo (${state.remedialStreak + 1}/5)`;
+                    }
+                } else {
+                    state.firstTryCorrectCount++;
+                    setTurtleMood('happy', "Tuyệt vời! Thầy Rùa nhảy cẫng lên tặng em 1 củ cà rốt giòn tan đây! 🥕✨");
+                    nextBtnText.textContent = state.currentQIndex < 12 ? "Qua dạng toán tiếp theo" : "Xem tổng kết bộ đề";
+                }
+            } else {
+                playSoundWrong();
+                state.hearts = Math.max(0, state.hearts - 1);
+
+                fbBox.className = "mt-6 rounded-2xl p-4 sm:p-5 border-4 border-rose-400 bg-rose-50/95 transition-all";
+                fbIcon.textContent = "🐢📏";
+                fbTitle.textContent = "CHƯA CHÍNH XÁC RỒI! THẦY RÙA PHẠT RÈN LUYỆN!";
+                fbTitle.className = "text-lg sm:text-xl font-black text-rose-700 mb-1";
+
+                if (!state.isRemedialMode) {
+                    state.isRemedialMode = true;
+                    state.remedialTypeIndex = q.typeIndex;
+                    state.remedialStreak = 0;
+                    fbReward.textContent = "⚠️ Hình phạt: Trừ 1 Tim ❤️ và BẮT BUỘC làm đúng liên tiếp 5 câu cùng dạng này mới được đi tiếp!";
+                    setTurtleMood('angry', "Hừm! Sai dạng này rồi nhé! Thầy Rùa gõ thước phạt em làm đúng đủ 5 câu cùng dạng mới tha!");
+                    nextBtnText.textContent = "Bắt đầu chuỗi phạt 5 câu (Câu 1/5)";
+                } else {
+                    state.remedialStreak = 0;
+                    updateRemedialDots();
+                    fbReward.textContent = "⚠️ Lại sai trong lúc rèn luyện! Chuỗi 5 câu bị đặt lại về 0/5. Đọc kỹ lời giải bên dưới nhé!";
+                    setTurtleMood('angry', "Ối giời ơi, lại nhầm nữa rồi! Chuỗi rèn luyện quay về 0/5, tập trung cao độ lên nào!");
+                    nextBtnText.textContent = "Làm lại từ câu 1/5";
+                }
+                fbReward.className = "text-sm font-extrabold text-rose-700 mb-3";
+            }
+
+            updateStatsUI();
+        }
+
+        function nextStep() {
+            if (state.isRemedialMode) {
+                if (state.remedialStreak >= 5) {
+                    // Đã hoàn thành 5 câu phạt -> Thoát chế độ phạt và chuyển sang câu tiếp theo của đề
+                    state.isRemedialMode = false;
+                    state.remedialStreak = 0;
+                    state.currentQIndex++;
+                }
+                // Nếu chưa đủ 5 thì giữ nguyên isRemedialMode = true để sinh câu cùng dạng tiếp theo
+            } else {
+                state.currentQIndex++;
+            }
+
+            if (state.currentQIndex >= 13) {
+                showExamSummary();
+            } else {
+                renderCurrentQuestion();
+            }
+        }
+
+        function showExamSummary() {
+            playSoundFanfare();
+            spawnConfetti(50);
+            state.completedExams.add(state.currentExamId);
+            state.stars += 10;
+            state.carrots += 5;
+            updateStatsUI();
+
+            document.getElementById('question-card').classList.add('hidden');
+            document.getElementById('progress-container').classList.add('hidden');
+            document.getElementById('summary-card').classList.remove('hidden');
+            document.getElementById('real-exam-review').classList.add('hidden');
+            document.getElementById('summary-subtitle').textContent = "Giám thị Rùa Con rất tự hào về sự kiên trì của em!";
+
+            const score10 = ((state.firstTryCorrectCount / 13) * 10).toFixed(1).replace('.', ',');
+            document.getElementById('sum-score').textContent = `${score10} điểm`;
+            document.getElementById('sum-stars').textContent = `+${10 + state.firstTryCorrectCount * 2} ⭐`;
+            document.getElementById('sum-carrots').textContent = `+${5 + state.firstTryCorrectCount} 🥕`;
+            document.getElementById('sum-badge').textContent = `Hoàn thành Đề ${state.currentExamId}`;
+            setTurtleMood('happy', `Chúc mừng em đã chinh phục trọn vẹn Đề số ${state.currentExamId}! Thầy Rùa tặng em huy hiệu danh dự! 🏆`);
+        }
+
+        function updateStatsUI() {
+            document.getElementById('stat-hearts').textContent = state.hearts;
+            document.getElementById('stat-stars').textContent = state.stars;
+            document.getElementById('stat-carrots').textContent = state.carrots;
+        }
+
+        /* =========================================================================
+           7. MODAL CHỌN 10 BỘ ĐỀ & KHO BÁU HUY HIỆU
+           ========================================================================= */
+        function openExamModal() {
+            const grid = document.getElementById('exam-grid');
+            grid.innerHTML = '';
+            for (let i = 1; i <= 10; i++) {
+                const done = state.completedExams.has(i);
+                const active = state.currentExamId === i;
+                const btn = document.createElement('button');
+                btn.className = `btn-3d p-3 rounded-2xl border-2 font-black text-center flex flex-col items-center gap-1 ${
+                    active ? 'bg-amber-400 border-amber-600 text-amber-950' :
+                    done ? 'bg-emerald-100 border-emerald-400 text-emerald-800' :
+                    'bg-sky-50 hover:bg-sky-100 border-sky-300 text-sky-900'
+                }`;
+                btn.innerHTML = `
+                    <span class="text-xl">${done ? '✅' : '📘'}</span>
+                    <span>Đề số ${i}</span>
+                    <span class="text-[11px] font-bold opacity-80">${done ? 'Đã xong' : '13 dạng'}</span>
+                `;
+                btn.onclick = () => {
+                    closeExamModal();
+                    if (state.isRealExamMode) {
+                        startRealExam(i);
+                    } else {
+                        loadExam(i);
+                    }
+                };
+                grid.appendChild(btn);
+            }
+            document.getElementById('exam-modal').classList.remove('hidden');
+        }
+
+        function closeExamModal() {
+            document.getElementById('exam-modal').classList.add('hidden');
+        }
+
+        function openCollectionModal() {
+            document.getElementById('modal-stars').textContent = `${state.stars} ⭐`;
+            document.getElementById('modal-carrots').textContent = `${state.carrots} 🥕`;
+            document.getElementById('modal-completed').textContent = `${state.completedExams.size}/10`;
+
+            const list = document.getElementById('badges-list');
+            list.innerHTML = '';
+            BADGES.forEach(b => {
+                const unlocked = b.req();
+                const div = document.createElement('div');
+                div.className = `p-3 rounded-2xl border-2 flex items-center gap-2.5 ${
+                    unlocked ? 'bg-amber-50 border-amber-400 text-slate-800' : 'bg-slate-100 border-slate-200 text-slate-400 grayscale'
+                }`;
+                div.innerHTML = `
+                    <span class="text-2xl">${b.icon}</span>
+                    <div>
+                        <div class="font-black text-xs sm:text-sm">${b.name}</div>
+                        <div class="text-[11px] font-semibold">${b.desc}</div>
+                    </div>
+                `;
+                list.appendChild(div);
+            });
+            document.getElementById('collection-modal').classList.remove('hidden');
+        }
+
+        function closeCollectionModal() {
+            document.getElementById('collection-modal').classList.add('hidden');
+        }
+
+        /* =========================================================================
+           8. HIỆU ỨNG PHÁO HOA GIẤY KHI TRẢ LỜI ĐÚNG
+           ========================================================================= */
+        function spawnConfetti(count = 20) {
+            const colors = ['#f59e0b', '#10b981', '#3b82f6', '#ec4899', '#8b5cf6'];
+            for (let i = 0; i < count; i++) {
+                const el = document.createElement('div');
+                el.className = 'confetti';
+                el.style.backgroundColor = pickRandom(colors);
+                el.style.left = randInt(10, 90) + 'vw';
+                el.style.top = '-10px';
+                document.body.appendChild(el);
+
+                const fallDuration = randInt(900, 1800);
+                const drift = randInt(-80, 80);
+                el.animate([
+                    { transform: 'translate(0, 0) rotate(0deg)', opacity: 1 },
+                    { transform: `translate(${drift}px, 85vh) rotate(${randInt(180, 720)}deg)`, opacity: 0 }
+                ], {
+                    duration: fallDuration,
+                    easing: 'cubic-bezier(.25,.46,.45,.94)'
+                });
+                setTimeout(() => el.remove(), fallDuration);
+            }
+        }
+
+        /* Khởi chạy ứng dụng khi tải xong trang */
+        window.onload = function () {
+            startTurtlePatrol();
+            loadExam(1);
+        };
+    </script>
 </body>
 </html>
