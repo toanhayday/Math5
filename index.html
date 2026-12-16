@@ -128,6 +128,9 @@
                 <button id="btn-sound" onclick="toggleSound()" class="btn-3d bg-sky-100 hover:bg-sky-200 text-sky-800 font-bold p-2 rounded-xl text-base" title="Bật/Tắt âm thanh">
                     🔊
                 </button>
+                <button id="btn-music" onclick="toggleBackgroundMusic()" class="btn-3d bg-violet-100 hover:bg-violet-200 text-violet-800 font-bold px-2.5 py-2 rounded-xl text-sm" title="Bật/Tắt nhạc nền" aria-pressed="false">
+                    🎵 Bật nhạc
+                </button>
             </div>
         </div>
     </header>
@@ -410,6 +413,12 @@
            ========================================================================= */
         let soundEnabled = true;
         let audioCtx = null;
+        let backgroundMusicOn = false;
+        let backgroundMusicPending = false;
+        let backgroundMusicTimer = null;
+        let backgroundMusicGain = null;
+        let backgroundMusicStep = 0;
+        const backgroundMusicNotes = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 783.99, 698.46, 523.25, 587.33, 659.25, 587.33, 440, 523.25, 587.33, 523.25];
 
         function initAudio() {
             if (!audioCtx) {
@@ -461,6 +470,75 @@
         function playSoundFanfare() {
             const notes = [523.25, 659.25, 783.99, 1046.50, 783.99, 1046.50];
             notes.forEach((n, idx) => playTone(n, 'triangle', 0.18, 0.22, idx * 0.12));
+        }
+
+        function playBackgroundNote(freq, duration, startTime, volume = 0.18) {
+            const oscillator = audioCtx.createOscillator();
+            const envelope = audioCtx.createGain();
+            oscillator.type = 'sine';
+            oscillator.frequency.setValueAtTime(freq, startTime);
+            envelope.gain.setValueAtTime(0.001, startTime);
+            envelope.gain.linearRampToValueAtTime(volume, startTime + 0.035);
+            envelope.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
+            oscillator.connect(envelope);
+            envelope.connect(backgroundMusicGain);
+            oscillator.start(startTime);
+            oscillator.stop(startTime + duration + 0.02);
+        }
+
+        function playBackgroundMusicStep() {
+            if (!backgroundMusicOn || audioCtx.state !== 'running') return;
+            const now = audioCtx.currentTime + 0.03;
+            const note = backgroundMusicNotes[backgroundMusicStep % backgroundMusicNotes.length];
+            playBackgroundNote(note, 0.34, now);
+            if (backgroundMusicStep % 4 === 0) playBackgroundNote(note / 2, 0.72, now, 0.1);
+            if (backgroundMusicStep % 2 === 1) {
+                playBackgroundNote(backgroundMusicNotes[(backgroundMusicStep + 4) % backgroundMusicNotes.length] * 1.5, 0.2, now + 0.17, 0.07);
+            }
+            backgroundMusicStep++;
+        }
+
+        async function toggleBackgroundMusic() {
+            const button = document.getElementById('btn-music');
+            if (backgroundMusicPending) return;
+
+            if (backgroundMusicOn) {
+                backgroundMusicOn = false;
+                clearInterval(backgroundMusicTimer);
+                backgroundMusicTimer = null;
+                backgroundMusicGain.gain.cancelScheduledValues(audioCtx.currentTime);
+                backgroundMusicGain.gain.setTargetAtTime(0, audioCtx.currentTime, 0.04);
+                button.textContent = '🎵 Bật nhạc';
+                button.classList.remove('bg-violet-500', 'text-white');
+                button.classList.add('bg-violet-100', 'text-violet-800');
+                button.setAttribute('aria-pressed', 'false');
+                return;
+            }
+
+            backgroundMusicPending = true;
+            try {
+                initAudio();
+                await audioCtx.resume();
+                if (!backgroundMusicGain) {
+                    backgroundMusicGain = audioCtx.createGain();
+                    backgroundMusicGain.gain.value = 0;
+                    backgroundMusicGain.connect(audioCtx.destination);
+                }
+                backgroundMusicGain.gain.cancelScheduledValues(audioCtx.currentTime);
+                backgroundMusicGain.gain.setTargetAtTime(0.42, audioCtx.currentTime, 0.08);
+                backgroundMusicOn = true;
+                backgroundMusicStep = 0;
+                playBackgroundMusicStep();
+                backgroundMusicTimer = setInterval(playBackgroundMusicStep, 420);
+                button.textContent = '🔇 Tắt nhạc';
+                button.classList.remove('bg-violet-100', 'text-violet-800');
+                button.classList.add('bg-violet-500', 'text-white');
+                button.setAttribute('aria-pressed', 'true');
+            } catch (error) {
+                setTurtleMood('patrol', `Không thể phát nhạc nền: ${error.message}`);
+            } finally {
+                backgroundMusicPending = false;
+            }
         }
 
         /* =========================================================================
